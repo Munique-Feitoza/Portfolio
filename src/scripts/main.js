@@ -167,7 +167,9 @@ const CONTACT = {
   contacts: [
     { label: 'CV-BR', protocol: 'resume-pt', value: 'Curriculo Munique (PDF)',                     href: './assets/curriculo-munique-feitoza.pdf' },
     { label: 'CV-EN', protocol: 'resume-en', value: 'Resume Munique (PDF)',                        href: './assets/curriculo-munique-feitoza-en.pdf' },
-    { label: 'GH',  protocol: 'github',   value: 'github.com/Munique-Feitoza',                 href: 'https://github.com/Munique-Feitoza' },
+    { label: 'DOI',   protocol: 'zenodo',    value: 'Artigo Científico · 10.5281/zenodo.24641037', href: 'https://doi.org/10.5281/zenodo.24641037' },
+    { label: 'LATTES', protocol: 'lattes',   value: 'lattes.cnpq.br/3682328283763894',             href: 'https://lattes.cnpq.br/3682328283763894' },
+    { label: 'GH',    protocol: 'github',    value: 'github.com/Munique-Feitoza',                 href: 'https://github.com/Munique-Feitoza' },
     { label: 'IN',  protocol: 'linkedin', value: 'linkedin.com/in/munique-feitoza-77034b231',  href: 'https://www.linkedin.com/in/munique-feitoza-77034b231/' },
     { label: 'SMTP', protocol: 'email',   value: 'muniquefeitoz4@gmail.com',                    href: 'mailto:muniquefeitoz4@gmail.com' },
   ],

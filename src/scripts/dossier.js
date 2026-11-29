@@ -180,6 +180,45 @@ const CERTIFICATIONS = [
 
 const DISPATCHES = [
   {
+    id: 'dispatch-000',
+    ref: 'LOG-000 // LINUX KERNEL & PAPER (DOI)',
+    date: '2026-11-28',
+    readTime: '5 MIN READ',
+    title: 'Root Cause Analysis and Fix of a Copy Engine Channel Regression on Pre-Kepler GPUs in the Linux nouveau Driver',
+    summary: 'Artigo científico publicado no Zenodo (DOI: 10.5281/zenodo.24641037) documentando o diagnóstico e o commit upstream a2b7b707d75e no kernel Linux, que corrigiu a falha -EINVAL (-22) no Copy Engine de GPUs NVIDIA pré-Kepler.',
+    tags: ['Linux Kernel', 'DRM', 'nouveau', 'Preprint', 'Zenodo DOI'],
+    content: `
+### Publicação Científica & Patch Upstream no Kernel Linux
+
+Este despacho resume o artigo científico publicado em **28 de novembro de 2026** no **Zenodo (CERN)**:
+
+* **Título:** *Root Cause Analysis and Fix of a Copy Engine Channel Regression on Pre-Kepler GPUs in the Linux nouveau Driver*
+* **DOI Oficial:** [10.5281/zenodo.24641037](https://doi.org/10.5281/zenodo.24641037)
+* **Patch Upstream (\`drm/nouveau\`):** Commit \`a2b7b707d75e605d31fb3d85a6b27f8bb2a01413\` (revisado por Dave Airlie e submetido para \`-stable\` 6.12, 6.18 e 7.3)
+* **Link LKML:** [patch.msgid.link/20261030202809.28723-1-muniquefeitoz4@gmail.com](https://patch.msgid.link/20261030202809.28723-1-muniquefeitoz4@gmail.com)
+
+---
+
+### O que causava o erro \`-22\` (\`-EINVAL\`)
+
+O commit \`04e0481526e3\` passou a solicitar um canal **privilegiado** (\`priv = true\`) incondicionalmente em \`nouveau_accel_ce_init()\`. Porém, nos descritores RAMFC do NVKM, apenas arquiteturas **Kepler** (\`gk104_chan_ramfc\`) e posteriores suportam canais privilegiados (\`.priv = true\`). Em placas **Fermi** como a **GF108 (GeForce GT 730)**, \`nvkm_chan_new_()\` rejeitava o canal com \`-EINVAL\` (\`-22\`), forçando o TTM a cair de \`COPY0\` para \`M2MF\`.
+
+---
+
+### A Correção & Validação Empírica
+
+\`\`\`c
+/* priv copy engine only works on kepler and newer. */
+priv = device->info.family >= NV_DEVICE_INFO_V0_KEPLER;
+ret = nouveau_channel_new(&drm->client, priv, runm, NvDmaFB, NvDmaTT, &drm->cechan);
+\`\`\`
+
+Em **42 boots completos** analisados no mesmo hardware \`GF108\`:
+* **37/37 boots sem o patch** (kernels \`6.18.65-lts\`, \`7.3.4\` e \`7.3.6\`) falharam com \`-22\` e usaram \`M2MF\`.
+* **5/5 boots com o patch** criaram o canal sem erros e restauraram \`MM: using COPY0 for buffer copies\`.
+    `
+  },
+  {
     id: 'dispatch-001',
     ref: 'LOG-001 // ENTERPRISE SYSTEMS',
     date: '2026-10-18',
@@ -687,6 +726,8 @@ RESUMO:   Engenheira solo e fundadora com histórico comprovado em sistemas de m
 E-MAIL:   muniquefeitoz4@gmail.com
 LINKEDIN: linkedin.com/in/munique-feitoza-77034b231/
 GITHUB:   github.com/Munique-Feitoza
+DOI:      https://doi.org/10.5281/zenodo.24641037
+LATTES:   https://lattes.cnpq.br/3682328283763894
 TEL:      +55 (21) 99408-9964
 LOCAL:    Rio de Janeiro, RJ (Disponível para Remoto / Híbrido / Realocação)
 `,
