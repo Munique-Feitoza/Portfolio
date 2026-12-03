@@ -949,7 +949,8 @@ html, body {
   top: 0;
   left: 0;
   right: 0;
-  height: 48px;
+  min-height: 50px;
+  height: auto;
   background: rgba(6, 32, 24, 0.95);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -957,9 +958,11 @@ html, body {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
   z-index: 40;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.25rem;
+  gap: 0.5rem;
+  padding: 0.45rem 1.25rem;
   font-family: var(--font-mono);
   font-size: 12px;
   transition: transform 0.4s ease, opacity 0.4s ease;
@@ -1067,6 +1070,19 @@ html, body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+#lang-select {
+  background: rgba(6, 32, 24, 0.95);
+  color: var(--amber-bright);
+  border-color: var(--copper-dim);
+  font-weight: 700;
+}
+
+#lang-select option {
+  background: #062018;
+  color: #e2e8f0;
 }
 
 /* ─── View Containers (Dossier vs Board) ────────────────────────────────── */
@@ -1258,7 +1274,7 @@ html, body {
 /* Arsenal Grid */
 .arsenal-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
   margin-top: 1.5rem;
 }
@@ -1416,8 +1432,14 @@ html, body {
 
 .certs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.cert-card[data-id="ibm-z-allstar"] {
+  border-color: var(--amber);
+  box-shadow: 0 0 22px rgba(255, 176, 0, 0.18);
 }
 
 .cert-card {
@@ -1559,9 +1581,9 @@ html, body {
 /* ─── Engineering Dispatches (Blog) ─────────────────────────────────────── */
 
 .dispatches-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.25rem;
 }
 
 .dispatch-card {
@@ -1824,18 +1846,28 @@ html, body {
 
 /* ─── Mobile Adaptations ───────────────────────────────────────────────── */
 
-@media (max-width: 768px) {
-  .sys-hud {
-    padding: 0 0.75rem;
-  }
+@media (max-width: 1120px) {
   .hud-status-chip {
     display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .sys-hud {
+    padding: 0.45rem 0.75rem;
   }
   .hud-brand {
     font-size: 1rem;
   }
   .hud-nav {
     gap: 0.25rem;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+  .arsenal-grid,
+  .dispatches-list {
+    grid-template-columns: 1fr;
   }
   .hud-pill {
     padding: 3px 7px;
