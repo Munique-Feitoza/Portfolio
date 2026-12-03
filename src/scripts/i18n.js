@@ -455,7 +455,6 @@ function detectDefaultLang() {
   if (nav.startsWith('pt')) return 'pt';
   if (nav.startsWith('de')) return 'de';
   if (nav.startsWith('es')) return 'es';
-  if (nav.startsWith('fr')) return 'fr';
   if (nav.startsWith('ja')) return 'ja';
   return 'en';
 }
