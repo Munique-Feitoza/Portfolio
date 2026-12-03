@@ -91,6 +91,20 @@ const sfx = new SoundEngine();
 
 const CERTIFICATIONS = [
   {
+    id: 'ibm-z-allstar',
+    badge: 'IBM · ALL-STAR · 2026',
+    title: 'IBM Z Xplore – All-Star',
+    issuer: 'IBM',
+    year: '2026',
+    category: 'Top-Tier Enterprise Mainframe Mastery',
+    verified: true,
+    hash: '0xIBM-STAR-FF01A',
+    summary: 'Nível máximo de reconhecimento do programa IBM Z Xplore, comprovando domínio completo em todos os desafios Concepts, Advanced e avançados em z/OS, Enterprise COBOL, JCL, USS, REXX/Python e automação com Ansible.',
+    details: 'A credencial All-Star representa a conclusão integral da trilha IBM Z Xplore — o nível mais alto do programa oficial da IBM. Valida domínio prático em arquitetura IBM Z, programação Enterprise COBOL, JCL, USS, Zowe CLI, REXX, Python em z/OS, automação Ansible e resolução de desafios corporativos de missão crítica.',
+    skills: ['IBM Z Xplore All-Star', 'Enterprise COBOL', 'IBM z/OS', 'JCL', 'USS', 'Zowe CLI', 'Ansible for z/OS'],
+    link: 'https://www.credly.com/organizations/ibm/badges'
+  },
+  {
     id: 'ibm-z-advanced',
     badge: 'IBM · 2026',
     title: 'IBM Z Xplore – Advanced',
