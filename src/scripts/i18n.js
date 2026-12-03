@@ -12,6 +12,7 @@ const MUNUX_I18N = {
     navContrib: '03. LINUX UPSTREAM',
     navBlog: '04. DESPACHOS TÉCNICOS',
     navBoard: '▮ CAMADA FÍSICA: PLACA-MÃE',
+    boardReturn: '⮌ RETORNAR AO DOSSIÊ & BLOG',
     heroRole: 'ENGENHEIRA DE SOFTWARE & SISTEMAS',
     heroSubrole: 'Mainframe (z/OS & COBOL) · Baixo Nível (Rust / C / ASM) · Segurança Ofensiva & Pentest',
     statusTag: 'STATUS: DISPONÍVEL (REMOTO / REALOCAÇÃO)',
@@ -75,6 +76,7 @@ const MUNUX_I18N = {
     navContrib: '03. LINUX UPSTREAM',
     navBlog: '04. TECH DISPATCHES',
     navBoard: '▮ HARDWARE LAYER: MAINBOARD',
+    boardReturn: '⮌ RETURN TO DOSSIER & BLOG',
     heroRole: 'SOFTWARE & SYSTEMS ENGINEER',
     heroSubrole: 'Mainframe (z/OS & COBOL) · Low-Level (Rust / C / ASM) · Offensive Security & Pentest',
     statusTag: 'STATUS: AVAILABLE (REMOTE / RELOCATION)',
@@ -138,6 +140,7 @@ const MUNUX_I18N = {
     navContrib: '03. LINUX UPSTREAM',
     navBlog: '04. TECH-BERICHTE',
     navBoard: '▮ HARDWARE-EBENE: MAINBOARD',
+    boardReturn: '⮌ ZURÜCK ZUM DOSSIER & BLOG',
     heroRole: 'SOFTWARE- & SYSTEMINGENIEURIN',
     heroSubrole: 'Mainframe (z/OS & COBOL) · Low-Level (Rust / C / ASM) · IT-Sicherheit & Pentest',
     statusTag: 'STATUS: VERFÜGBAR (REMOTE / UMZUG)',
@@ -201,6 +204,7 @@ const MUNUX_I18N = {
     navContrib: '03. LINUX UPSTREAM',
     navBlog: '04. ARTÍCULOS TÉCNICOS',
     navBoard: '▮ CAPA FÍSICA: PLACA BASE',
+    boardReturn: '⮌ VOLVER AL DOSSIER Y BLOG',
     heroRole: 'INGENIERA DE SOFTWARE Y SISTEMAS',
     heroSubrole: 'Mainframe (z/OS & COBOL) · Bajo Nivel (Rust / C / ASM) · Seguridad Ofensiva & Pentest',
     statusTag: 'ESTADO: DISPONIBLE (REMOTO / REUBICACIÓN)',
@@ -264,6 +268,7 @@ const MUNUX_I18N = {
     navContrib: '03. LINUX UPSTREAM',
     navBlog: '04. ARTICLES TECH',
     navBoard: '▮ COUCHE MATÉRIELLE : CARTE MÈRE',
+    boardReturn: '⮌ RETOUR AU DOSSIER & BLOG',
     heroRole: 'INGÉNIEURE LOGICIEL & SYSTÈMES',
     heroSubrole: 'Mainframe (z/OS & COBOL) · Bas Niveau (Rust / C / ASM) · Sécurité Offensive & Pentest',
     statusTag: 'STATUT : DISPONIBLE (TÉLÉTRAVAIL / MOBILITÉ)',
@@ -327,6 +332,7 @@ const MUNUX_I18N = {
     navContrib: '03. LINUX カーネル貢献',
     navBlog: '04. 技術ブログ',
     navBoard: '▮ ハードウェア層：マザーボード',
+    boardReturn: '⮌ プロフィール・ブログへ戻る',
     heroRole: 'ソフトウェア＆システムエンジニア',
     heroSubrole: 'メインフレーム (z/OS & COBOL) · 低レイヤー (Rust / C / ASM) · セキュリティ / ペネトレーションテスト',
     statusTag: 'ステータス：対応可能（リモート / 移住可）',
@@ -474,6 +480,7 @@ function applyMunuxLang(lang) {
   setText('#nav-btn-contributions', dict.navContrib);
   setText('#nav-btn-blog', dict.navBlog);
   setText('#nav-btn-board', dict.navBoard);
+  setText('#board-return-btn', dict.boardReturn);
 
   setText('.hero-role', dict.heroRole);
   setText('.hero-subrole', dict.heroSubrole);

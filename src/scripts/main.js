@@ -1624,17 +1624,9 @@ function renderDescription(el, desc) {
   if (!desc) return;
   if (typeof desc === 'string') { el.textContent = desc; return; }
 
-  const LANGS = [['PT-BR', desc.pt], ['EN', desc.en]];
-  for (const [lang, text] of LANGS) {
-    if (!text) continue;
-    const block = document.createElement('span');
-    block.className = 'ds-desc-block';
-    const tag = document.createElement('span');
-    tag.className = 'ds-lang';
-    tag.textContent = lang;
-    block.append(tag, document.createTextNode(text));
-    el.appendChild(block);
-  }
+  const lang = localStorage.getItem('munux_lang') || 'pt';
+  const text = desc[lang] || (lang === 'pt' ? desc.pt : desc.en) || desc.pt || desc.en || '';
+  el.textContent = text;
 }
 
 function showDatasheet(chip) {
@@ -1779,7 +1771,6 @@ function main() {
 
   buildOverlay();
   setupDatasheet();
-  setupMouseTilt();
   runBoot(() => startAnimation(walkerCanvas));
 
   let lastDPR = window.devicePixelRatio;
