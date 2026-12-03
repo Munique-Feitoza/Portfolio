@@ -36,7 +36,8 @@
     <nav class="hud-nav" aria-label="Navegação do Sistema">
       <button id="nav-btn-dossier" class="hud-pill active" type="button">01. DOSSIÊ / BIO</button>
       <button id="nav-btn-certs" class="hud-pill" type="button">02. CERTIFICAÇÕES</button>
-      <button id="nav-btn-blog" class="hud-pill" type="button">03. DESPACHOS TÉCNICOS</button>
+      <button id="nav-btn-contributions" class="hud-pill" type="button">03. LINUX UPSTREAM</button>
+      <button id="nav-btn-blog" class="hud-pill" type="button">04. DESPACHOS TÉCNICOS</button>
       <button id="nav-btn-board" class="hud-pill hud-pill-special" type="button">▮ CAMADA FÍSICA: PLACA-MÃE</button>
     </nav>
 
@@ -169,9 +170,30 @@
         </div>
       </section>
 
+      <section id="sec-contributions" class="dossier-section contributions-section">
+        <h2 class="section-tag">// 03. LINUX KERNEL CONTRIBUTIONS</h2>
+        <p class="section-desc">Correções enviadas e aceitas no desenvolvimento do kernel Linux, com foco em estabilidade de hardware e compatibilidade.</p>
+        <div class="contributions-grid">
+          <article class="contribution-card" id="contrib-nouveau">
+            <div class="contribution-meta"><span class="contribution-status merged">INTEGRADA AO FLUXO DRM</span><span>DRM · NOUVEAU</span></div>
+            <h3>Corrige criação de canal Copy Engine em GPUs pré-Kepler</h3>
+            <p>Seleciona o canal privilegiado apenas nas gerações Kepler e posteriores, evitando falha <code>-EINVAL</code> em GPUs antigas e preservando o caminho compatível.</p>
+            <a href="https://linux.googlesource.com/linux/kernel/git/torvalds/linux/+/a2b7b707d75e605d31fb3d85a6b27f8bb2a01413" target="_blank" rel="noopener noreferrer">Ver commit upstream ↗</a>
+            <small>Backports enviados para revisão nas branches stable 6.12, 6.18 e 7.3.</small>
+          </article>
+          <article class="contribution-card" id="contrib-acpi">
+            <div class="contribution-meta"><span class="contribution-status queued">ACEITA COMO MATERIAL PARA 7.5</span><span>ACPI · CPU IDLE</span></div>
+            <h3>Adiciona quirk de C-state para a placa HA0QING A520</h3>
+            <p>Limita a CPU a C1 nessa placa para evitar travamentos e corrupção de memória associados às transições para estados de repouso profundos.</p>
+            <a href="https://lore.kernel.org/linux-acpi/CAJZ5v0hkM4POv0BYo5uDj7g5DonVx8c2jc2XVXEsBkkqCxVZRw@mail.gmail.com/" target="_blank" rel="noopener noreferrer">Ver confirmação de aceite ↗</a>
+            <small>Aplicada como material da série Linux 7.5; não descrita como release já publicada.</small>
+          </article>
+        </div>
+      </section>
+
       <!-- Section: Engineering Dispatches / Technical Blog -->
       <section id="sec-dispatches" class="dossier-section dispatches-section">
-        <h2 class="section-tag">// 03. ENGINEERING DISPATCHES & KERNEL LOGS</h2>
+        <h2 class="section-tag">// 04. ENGINEERING DISPATCHES & KERNEL LOGS</h2>
         <p class="section-desc">
           Artigos aprofundados, notas de arquitetura e análises sem rodeios sobre desenvolvimento bare-metal, z/OS, kernels e pensamento ofensivo.
         </p>

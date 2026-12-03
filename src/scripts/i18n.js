@@ -1,14 +1,16 @@
 'use strict';
 
 /* ────────────────────────────────────────────────────────────────────────
- *  MUNUX MULTI-LANGUAGE ENGINE (PT | EN | DE | ES | FR | JA)
+ *  MUNUX FULL-PAGE MULTI-LANGUAGE ENGINE (PT | EN | DE | ES | FR | JA)
  * ──────────────────────────────────────────────────────────────────────── */
 
 const MUNUX_I18N = {
   pt: {
+    bootSkip: '[CLIQUE OU PRESSIONE TECLA PARA PULAR BOOT]',
     navDossier: '01. DOSSIÊ / BIO',
     navCerts: '02. CERTIFICAÇÕES',
-    navBlog: '03. DESPACHOS TÉCNICOS',
+    navContrib: '03. LINUX UPSTREAM',
+    navBlog: '04. DESPACHOS TÉCNICOS',
     navBoard: '▮ CAMADA FÍSICA: PLACA-MÃE',
     heroRole: 'ENGENHEIRA DE SOFTWARE & SISTEMAS',
     heroSubrole: 'Mainframe (z/OS & COBOL) · Baixo Nível (Rust / C / ASM) · Segurança Ofensiva & Pentest',
@@ -26,16 +28,52 @@ const MUNUX_I18N = {
     p4Items: 'NASA Space Apps Global Finalist (Top 40 Mundial), Telemetria Bare-Metal, SRE, Docker, PostgreSQL, Hardware Bare-Metal.',
     cliPlaceholder: "digite 'help', 'bio', 'certs', 'blog' ou 'pcb'...",
     cliHintsLabel: 'Atalhos rápidos:',
+    secCertsTitle: '// 02. COFRE CRIPTOGRÁFICO DE CERTIFICAÇÕES',
     secCertsDesc: 'Credenciais oficiais verificadas em arquitetura de missão crítica (IBM Z Xplore All-Star & Mainframe), tooling moderno, segurança ofensiva prática e engenharia espacial.',
-    secBlogTitle: '// 03. DESPACHOS DE ENGENHARIA & KERNEL LOGS',
+    secContribTitle: '// 03. CONTRIBUIÇÕES AO KERNEL LINUX',
+    secContribDesc: 'Correções enviadas e aceitas no desenvolvimento do kernel Linux, com foco em estabilidade de hardware e compatibilidade.',
+    secBlogTitle: '// 04. DESPACHOS DE ENGENHARIA & KERNEL LOGS',
     secBlogDesc: 'Artigos aprofundados, notas de arquitetura e análises sem rodeios sobre desenvolvimento bare-metal, z/OS, kernels e pensamento ofensivo.',
+    btnInspect: '▮ INSPECIONAR SPEC →',
+    btnReadDispatch: '▮ ABRIR LOG COMPLETO [EXPAND] →',
     footerArticle: 'Artigo (DOI)',
-    certAllStarSummary: 'Nível máximo de reconhecimento do programa IBM Z Xplore, comprovando domínio completo em todos os desafios Concepts, Advanced e avançados em z/OS, Enterprise COBOL, JCL, USS, REXX/Python e automação com Ansible.',
+    contribs: {
+      'contrib-nouveau': [
+        'INTEGRADA AO FLUXO DRM',
+        'Corrige criação de canal Copy Engine em GPUs pré-Kepler',
+        'Seleciona o canal privilegiado apenas nas gerações Kepler e posteriores, evitando falha -EINVAL em GPUs antigas e preservando o caminho compatível.',
+        'Ver commit upstream ↗',
+        'Backports enviados para revisão nas branches stable 6.12, 6.18 e 7.3.',
+      ],
+      'contrib-acpi': [
+        'ACEITA COMO MATERIAL PARA 7.5',
+        'Adiciona quirk de C-state para a placa HA0QING A520',
+        'Limita a CPU a C1 nessa placa para evitar travamentos e corrupção de memória associados às transições para estados de repouso profundos.',
+        'Ver confirmação de aceite ↗',
+        'Aplicada como material da série Linux 7.5; não descrita como release já publicada.',
+      ],
+    },
+    certs: {
+      'ibm-z-allstar': ['IBM Z Xplore – All-Star', 'Maestria Enterprise Mainframe', 'Nível máximo de reconhecimento do programa IBM Z Xplore, comprovando domínio completo em z/OS, Enterprise COBOL, JCL, USS, REXX/Python e automação com Ansible.'],
+      'ibm-z-advanced': ['IBM Z Xplore – Advanced', 'Mainframe & Automação Enterprise', 'Competências avançadas em Enterprise COBOL, automação de infraestrutura z/OS com Ansible, gestão de datasets corporativos e isolamento de segurança.'],
+      'ibm-cobol-vscode': ['Enterprise COBOL with VSCode', 'Tooling Moderno & DX Mainframe', 'Desenvolvimento, compilação, testes e depuração de código Enterprise COBOL utilizando Zowe CLI, VS Code e esteiras Git.'],
+      'hackersec-hcp': ['HCP V2 — HackerSec Certified Pentester', 'Segurança Ofensiva & Pentest', 'Certificação prática comprovando habilidades avançadas em testes de invasão de infraestrutura de redes, quebra de controles e hardening defensivo.'],
+      'hackersec-ctf-top2': ['Top 2 Overall Ranking — HackerSec CTF', 'Engenharia Reversa & Binários', '2º Lugar geral nacional com 100% de conclusão em todos os desafios avançados da plataforma (Engenharia Reversa, Exploração de Binários, Forense e Cripto).'],
+      'nasa-spaceapps': ['NASA Space Apps Challenge — Global Finalist', 'Ciência Espacial & Telemetria', '1º Lugar Regional (Santo André) e Top 40 Global entre milhares de equipes internacionais com o projeto Stellar Narrators (análise de clima espacial).'],
+    },
+    dispatches: {
+      'dispatch-000': ['Análise de Causa Raiz e Correção de Regressão no Copy Engine (Linux nouveau)', 'Artigo científico publicado no Zenodo (DOI: 10.5281/zenodo.24641037) documentando o diagnóstico e o commit upstream a2b7b707d75e no kernel Linux.'],
+      'dispatch-001': ['Por que o Mainframe z/OS e COBOL ainda dominam o mundo em 2026', 'Uma análise técnica sobre a arquitetura por trás de 90% das transações financeiras globais e o uso de JCL, COBOL, Zowe e Ansible no z/OS.'],
+      'dispatch-002': ['Construindo um Kernel x86 do Zero: Da BIOS ao Modo Protegido e Rust no_std', 'Relato técnico de como projetei o MUNUX, um kernel educacional em C, Assembly e módulos críticos em Rust no_std.'],
+      'dispatch-003': ['A Mentalidade Ofensiva na Engenharia de Baixo Nível: Lições do Top 2 no CTF', 'Como a engenharia reversa, análise de binários ELF e exploração de memória nos tornam engenheiros melhores.'],
+    },
   },
   en: {
+    bootSkip: '[CLICK OR PRESS ANY KEY TO SKIP BOOT]',
     navDossier: '01. DOSSIER / BIO',
     navCerts: '02. CERTIFICATIONS',
-    navBlog: '03. TECH DISPATCHES',
+    navContrib: '03. LINUX UPSTREAM',
+    navBlog: '04. TECH DISPATCHES',
     navBoard: '▮ HARDWARE LAYER: MAINBOARD',
     heroRole: 'SOFTWARE & SYSTEMS ENGINEER',
     heroSubrole: 'Mainframe (z/OS & COBOL) · Low-Level (Rust / C / ASM) · Offensive Security & Pentest',
@@ -53,16 +91,52 @@ const MUNUX_I18N = {
     p4Items: 'NASA Space Apps Global Finalist (Top 40 Worldwide), Bare-Metal Telemetry, SRE, Docker, PostgreSQL, Bare-Metal Hardware.',
     cliPlaceholder: "type 'help', 'bio', 'certs', 'blog' or 'pcb'...",
     cliHintsLabel: 'Quick commands:',
+    secCertsTitle: '// 02. CRYPTOGRAPHIC CERTIFICATION VAULT',
     secCertsDesc: 'Verified official credentials in mission-critical IBM Mainframe architecture (IBM Z Xplore All-Star), modern tooling, practical offensive security, and space engineering.',
-    secBlogTitle: '// 03. ENGINEERING DISPATCHES & KERNEL LOGS',
+    secContribTitle: '// 03. LINUX KERNEL CONTRIBUTIONS',
+    secContribDesc: 'Patches submitted and accepted in upstream Linux kernel development, focused on hardware stability and compatibility.',
+    secBlogTitle: '// 04. ENGINEERING DISPATCHES & KERNEL LOGS',
     secBlogDesc: 'In-depth articles, architecture notes, and no-fluff breakdowns on bare-metal development, z/OS, kernels, and offensive security.',
+    btnInspect: '▮ INSPECT CREDENTIAL →',
+    btnReadDispatch: '▮ READ FULL LOG [EXPAND] →',
     footerArticle: 'Paper (DOI)',
-    certAllStarSummary: 'Highest achievement tier of the IBM Z Xplore program, recognizing mastery across all Concepts, Advanced, and specialized mainframe challenges in z/OS, Enterprise COBOL, JCL, USS, REXX/Python, and Ansible automation.',
+    contribs: {
+      'contrib-nouveau': [
+        'MERGED INTO DRM TREE',
+        'Fix Copy Engine channel creation on pre-Kepler GPUs',
+        'Selects the privileged channel only on Kepler and newer generations, avoiding -EINVAL failures on legacy GPUs while preserving the compatible path.',
+        'View upstream commit ↗',
+        'Backports submitted for review on stable branches 6.12, 6.18, and 7.3.',
+      ],
+      'contrib-acpi': [
+        'QUEUED FOR LINUX 7.5',
+        'Add C-state quirk for HA0QING A520 motherboard',
+        'Limits the CPU to C1 on this board to prevent freezes and memory corruption associated with deep idle state transitions.',
+        'View maintainer acceptance ↗',
+        'Applied as material for the Linux 7.5 series.',
+      ],
+    },
+    certs: {
+      'ibm-z-allstar': ['IBM Z Xplore – All-Star', 'Top-Tier Enterprise Mainframe Mastery', 'Highest achievement tier of the IBM Z Xplore program, recognizing mastery across z/OS, Enterprise COBOL, JCL, USS, REXX/Python, and Ansible automation.'],
+      'ibm-z-advanced': ['IBM Z Xplore – Advanced', 'Enterprise Mainframe & Automation', 'Advanced hands-on competencies in Enterprise COBOL, z/OS infrastructure automation with Ansible, dataset management, and security isolation.'],
+      'ibm-cobol-vscode': ['Enterprise COBOL with VSCode', 'Modern Mainframe Tooling & DX', 'Development, compilation, testing, and debugging of Enterprise COBOL using modern tooling (Zowe CLI, VS Code, and Git pipelines).'],
+      'hackersec-hcp': ['HCP V2 — HackerSec Certified Pentester', 'Offensive Security & Infra Pentesting', 'Hands-on certification proving advanced skills in network infrastructure penetration testing, control bypass, and defensive hardening.'],
+      'hackersec-ctf-top2': ['Top 2 Overall Ranking — HackerSec CTF', 'Competitive Binary & Reverse Engineering', '#2 overall national ranking with 100% completion across all advanced challenges (Reverse Engineering, Binary Exploitation, Forensics, Crypto).'],
+      'nasa-spaceapps': ['NASA Space Apps Challenge — Global Finalist', 'Space Science & Real-time Telemetry', '1st Place Regional Winner and Top 40 Global Finalist among thousands of international teams with Stellar Narrators (space weather telemetry).'],
+    },
+    dispatches: {
+      'dispatch-000': ['Root Cause Analysis and Fix of a Copy Engine Channel Regression on Pre-Kepler GPUs in the Linux nouveau Driver', 'Peer-archived paper on Zenodo (DOI: 10.5281/zenodo.24641037) documenting the root cause and upstream Linux kernel commit a2b7b707d75e.'],
+      'dispatch-001': ['Why IBM Mainframe z/OS and COBOL Still Power the World in 2026', 'A technical breakdown of the architecture behind 90% of global financial transactions and modern JCL, COBOL, Zowe, and Ansible workflows on z/OS.'],
+      'dispatch-002': ['Building an x86 Kernel from Scratch: From BIOS to Protected Mode & Rust no_std', 'Technical write-up on designing MUNUX, an educational kernel built in C, Assembly, and Rust no_std modules.'],
+      'dispatch-003': ['The Offensive Mindset in Low-Level Engineering: Lessons from #2 National CTF', 'How reverse engineering, ELF binary analysis, and memory exploitation make us stronger systems engineers.'],
+    },
   },
   de: {
+    bootSkip: '[KLICKEN ODER TASTE DRÜCKEN ZUM ÜBERSPRINGEN]',
     navDossier: '01. DOSSIER / BIO',
     navCerts: '02. ZERTIFIKATE',
-    navBlog: '03. TECH-BERICHTE',
+    navContrib: '03. LINUX UPSTREAM',
+    navBlog: '04. TECH-BERICHTE',
     navBoard: '▮ HARDWARE-EBENE: MAINBOARD',
     heroRole: 'SOFTWARE- & SYSTEMINGENIEURIN',
     heroSubrole: 'Mainframe (z/OS & COBOL) · Low-Level (Rust / C / ASM) · IT-Sicherheit & Pentest',
@@ -80,16 +154,52 @@ const MUNUX_I18N = {
     p4Items: 'NASA Space Apps Global Finalist (Top 40 Weltweit), Bare-Metal-Telemetrie, SRE, Docker, PostgreSQL.',
     cliPlaceholder: "eingeben: 'help', 'bio', 'certs', 'blog' oder 'pcb'...",
     cliHintsLabel: 'Schnellbefehle:',
+    secCertsTitle: '// 02. KRYPTOGRAPHISCHER ZERTIFIKATE-TRESOR',
     secCertsDesc: 'Offiziell verifizierte Zertifizierungen für geschäftskritische IBM-Mainframe-Architektur (IBM Z Xplore All-Star), modernes Tooling, praktische IT-Sicherheit und Raumfahrttechnik.',
-    secBlogTitle: '// 03. ENGINEERING DISPATCHES & KERNEL LOGS',
+    secContribTitle: '// 03. LINUX-KERNEL-BEITRÄGE (UPSTREAM)',
+    secContribDesc: 'Eingereichte und akzeptierte Patches für den Linux-Kernel mit Fokus auf Hardware-Stabilität und Kompatibilität.',
+    secBlogTitle: '// 04. ENGINEERING DISPATCHES & KERNEL LOGS',
     secBlogDesc: 'Fundierte Artikel und Architekturanalysen über Bare-Metal-Entwicklung, z/OS, Kernel und IT-Sicherheit.',
+    btnInspect: '▮ ZERTIFIKAT PRÜFEN →',
+    btnReadDispatch: '▮ VOLLSTÄNDIGEN LOG LESEN →',
     footerArticle: 'Artikel (DOI)',
-    certAllStarSummary: 'Höchste Auszeichnungsstufe im IBM Z Xplore Programm für umfassende Beherrschung von z/OS, Enterprise COBOL, JCL, USS, REXX/Python und Ansible-Automatisierung.',
+    contribs: {
+      'contrib-nouveau': [
+        'IN DRM-TREE INTEGRIERT',
+        'Copy-Engine-Kanalerstellung auf Pre-Kepler-GPUs behoben',
+        'Wählt den privilegierten Kanal nur ab Kepler-Generationen und verhindert -EINVAL-Fehler auf älteren GPUs.',
+        'Upstream-Commit ansehen ↗',
+        'Backports für die Stable-Branches 6.12, 6.18 und 7.3 eingereicht.',
+      ],
+      'contrib-acpi': [
+        'FÜR LINUX 7.5 AUFGENOMMEN',
+        'C-State-Quirk für HA0QING A520 Mainboard hinzugefügt',
+        'Begrenzt die CPU auf C1 auf diesem Board, um Abstürze und Speicherkorruption bei tiefen Ruhezuständen zu vermeiden.',
+        'Maintainer-Bestätigung ansehen ↗',
+        'Als Material für die Linux-7.5-Serie aufgenommen.',
+      ],
+    },
+    certs: {
+      'ibm-z-allstar': ['IBM Z Xplore – All-Star', 'Höchste Enterprise-Mainframe-Stufe', 'Höchste Auszeichnungsstufe im IBM Z Xplore Programm für umfassende Beherrschung von z/OS, Enterprise COBOL, JCL, USS, REXX/Python und Ansible.'],
+      'ibm-z-advanced': ['IBM Z Xplore – Advanced', 'Enterprise Mainframe & Automatisierung', 'Fortgeschrittene Praxis in Enterprise COBOL, z/OS-Automatisierung mit Ansible, Dataset-Management und Sicherheit.'],
+      'ibm-cobol-vscode': ['Enterprise COBOL with VSCode', 'Modernes Mainframe-Tooling & DX', 'Entwicklung, Kompilierung und Debugging von Enterprise COBOL mit Zowe CLI, VS Code und Git-Pipelines.'],
+      'hackersec-hcp': ['HCP V2 — HackerSec Certified Pentester', 'Offensiv-Sicherheit & Pentesting', 'Praxiszertifikat für fortgeschrittene Penetrationstests von Netzwerkinfrastrukturen und defensives Hardening.'],
+      'hackersec-ctf-top2': ['Top 2 Overall Ranking — HackerSec CTF', 'Reverse Engineering & Binäranalyse', 'Platz 2 landesweit mit 100 % Lösung aller fortgeschrittenen Aufgaben (Reverse Engineering, Binary Exploitation, Krypto).'],
+      'nasa-spaceapps': ['NASA Space Apps Challenge — Global Finalist', 'Raumfahrt & Echtzeit-Telemetrie', '1. Platz Regional und Top 40 weltweit unter tausenden internationalen Teams mit Stellar Narrators.'],
+    },
+    dispatches: {
+      'dispatch-000': ['Root Cause Analysis & Fix einer Copy-Engine-Regression im Linux-Treiber nouveau', 'Wissenschaftlicher Preprint auf Zenodo (DOI: 10.5281/zenodo.24641037) über den Upstream-Linux-Kernel-Commit a2b7b707d75e.'],
+      'dispatch-001': ['Warum IBM Mainframe z/OS und COBOL 2026 immer noch die Welt antreiben', 'Technische Analyse der Architektur hinter 90 % der globalen Finanztransaktionen sowie moderner JCL-, COBOL- und Zowe-Workflows.'],
+      'dispatch-002': ['Ein x86-Kernel von Grund auf: Vom BIOS zum Protected Mode & Rust no_std', 'Technischer Bericht über das Design von MUNUX in C, Assembly und Rust no_std.'],
+      'dispatch-003': ['Offensives Denken im Low-Level-Engineering: Lehren aus Platz 2 beim CTF', 'Wie Reverse Engineering und ELF-Binäranalyse uns zu besseren Systemingenieuren machen.'],
+    },
   },
   es: {
+    bootSkip: '[HAZ CLIC O PULSA UNA TECLA PARA SALTAR]',
     navDossier: '01. DOSSIER / BIO',
     navCerts: '02. CERTIFICACIONES',
-    navBlog: '03. ARTÍCULOS TÉCNICOS',
+    navContrib: '03. LINUX UPSTREAM',
+    navBlog: '04. ARTÍCULOS TÉCNICOS',
     navBoard: '▮ CAPA FÍSICA: PLACA BASE',
     heroRole: 'INGENIERA DE SOFTWARE Y SISTEMAS',
     heroSubrole: 'Mainframe (z/OS & COBOL) · Bajo Nivel (Rust / C / ASM) · Seguridad Ofensiva & Pentest',
@@ -107,16 +217,52 @@ const MUNUX_I18N = {
     p4Items: 'Finalista Global NASA Space Apps (Top 40 Mundial), Telemetría Bare-Metal, SRE, Docker, PostgreSQL.',
     cliPlaceholder: "escribe 'help', 'bio', 'certs', 'blog' o 'pcb'...",
     cliHintsLabel: 'Atajos rápidos:',
+    secCertsTitle: '// 02. BÓVEDA CRIPTOGRÁFICA DE CERTIFICACIONES',
     secCertsDesc: 'Credenciales oficiales verificadas en arquitectura de misión crítica (IBM Z Xplore All-Star), herramientas modernas, seguridad ofensiva e ingeniería espacial.',
-    secBlogTitle: '// 03. ARTÍCULOS DE INGENIERÍA & KERNEL LOGS',
+    secContribTitle: '// 03. CONTRIBUCIONES AL KERNEL LINUX',
+    secContribDesc: 'Parches enviados y aceptados en el desarrollo del kernel Linux, enfocados en estabilidad de hardware y compatibilidad.',
+    secBlogTitle: '// 04. ARTÍCULOS DE INGENIERÍA & KERNEL LOGS',
     secBlogDesc: 'Artículos técnicos, notas de arquitectura y análisis sobre desarrollo bare-metal, z/OS, kernels y seguridad.',
+    btnInspect: '▮ INSPECCIONAR CREDENCIAL →',
+    btnReadDispatch: '▮ LEER ARTÍCULO COMPLETO →',
     footerArticle: 'Artículo (DOI)',
-    certAllStarSummary: 'Nivel máximo de reconocimiento del programa IBM Z Xplore, acreditando dominio completo en z/OS, Enterprise COBOL, JCL, USS, REXX/Python y automatización con Ansible.',
+    contribs: {
+      'contrib-nouveau': [
+        'INTEGRADA AL FLUJO DRM',
+        'Corrige creación de canal Copy Engine en GPUs pre-Kepler',
+        'Selecciona el canal privilegiado solo en generaciones Kepler y posteriores, evitando el error -EINVAL en GPUs antiguas.',
+        'Ver commit upstream ↗',
+        'Backports enviados para revisión en las ramas stable 6.12, 6.18 y 7.3.',
+      ],
+      'contrib-acpi': [
+        'ACEPTADA PARA LINUX 7.5',
+        'Añade quirk de C-state para la placa HA0QING A520',
+        'Limita la CPU a C1 en esta placa para evitar bloqueos y corrupción de memoria en transiciones a estados profundos.',
+        'Ver confirmación de aceptación ↗',
+        'Aplicada como material de la serie Linux 7.5.',
+      ],
+    },
+    certs: {
+      'ibm-z-allstar': ['IBM Z Xplore – All-Star', 'Máximo Dominio Enterprise Mainframe', 'Nivel máximo del programa IBM Z Xplore, acreditando dominio completo en z/OS, Enterprise COBOL, JCL, USS, REXX/Python y Ansible.'],
+      'ibm-z-advanced': ['IBM Z Xplore – Advanced', 'Mainframe & Automatización Enterprise', 'Competencias avanzadas en Enterprise COBOL, automatización z/OS con Ansible, gestión de datasets y seguridad.'],
+      'ibm-cobol-vscode': ['Enterprise COBOL with VSCode', 'Herramientas Modernas Mainframe', 'Desarrollo, compilación y depuración de Enterprise COBOL con Zowe CLI, VS Code e integración Git.'],
+      'hackersec-hcp': ['HCP V2 — HackerSec Certified Pentester', 'Seguridad Ofensiva & Pentesting', 'Certificación práctica que demuestra habilidades avanzadas en pruebas de penetración de redes y hardening defensivo.'],
+      'hackersec-ctf-top2': ['Top 2 Overall Ranking — HackerSec CTF', 'Ingeniería Inversa & Binarios', '2º puesto nacional con 100% de desafíos avanzados completados (Ingeniería Inversa, Explotación de Binarios y Criptografía).'],
+      'nasa-spaceapps': ['NASA Space Apps Challenge — Global Finalist', 'Ciencia Espacial & Telemetría', '1º Lugar Regional y Top 40 Mundial entre miles de equipos internacionales con Stellar Narrators.'],
+    },
+    dispatches: {
+      'dispatch-000': ['Análisis de Causa Raíz y Corrección de Regresión en el Driver Linux nouveau', 'Artículo científico publicado en Zenodo (DOI: 10.5281/zenodo.24641037) sobre el commit upstream a2b7b707d75e en el kernel Linux.'],
+      'dispatch-001': ['Por qué el Mainframe z/OS y COBOL siguen dominando el mundo en 2026', 'Análisis técnico de la arquitectura detrás del 90% de las transacciones financieras globales y el uso moderno de JCL, COBOL y Zowe.'],
+      'dispatch-002': ['Construyendo un Kernel x86 desde Cero: De la BIOS al Modo Protegido y Rust no_std', 'Relato técnico sobre el diseño de MUNUX en C, Assembly y módulos en Rust no_std.'],
+      'dispatch-003': ['Mentalidad Ofensiva en Ingeniería de Bajo Nivel: Lecciones del Top 2 en CTF', 'Cómo la ingeniería inversa y el análisis de binarios ELF nos hacen mejores ingenieros de sistemas.'],
+    },
   },
   fr: {
+    bootSkip: '[CLIQUEZ OU APPUYEZ SUR UNE TOUCHE POUR PASSER]',
     navDossier: '01. DOSSIER / BIO',
     navCerts: '02. CERTIFICATIONS',
-    navBlog: '03. ARTICLES TECH',
+    navContrib: '03. LINUX UPSTREAM',
+    navBlog: '04. ARTICLES TECH',
     navBoard: '▮ COUCHE MATÉRIELLE : CARTE MÈRE',
     heroRole: 'INGÉNIEURE LOGICIEL & SYSTÈMES',
     heroSubrole: 'Mainframe (z/OS & COBOL) · Bas Niveau (Rust / C / ASM) · Sécurité Offensive & Pentest',
@@ -134,16 +280,52 @@ const MUNUX_I18N = {
     p4Items: 'Finaliste Mondiale NASA Space Apps (Top 40), Télémétrie Bare-Metal, SRE, Docker, PostgreSQL.',
     cliPlaceholder: "tapez 'help', 'bio', 'certs', 'blog' ou 'pcb'...",
     cliHintsLabel: 'Raccourcis :',
+    secCertsTitle: '// 02. COFFRE CRYPTOGRAPHIQUE DES CERTIFICATIONS',
     secCertsDesc: 'Certifications officielles vérifiées en architecture critique Mainframe IBM (IBM Z Xplore All-Star), outillage moderne, sécurité offensive et ingénierie spatiale.',
-    secBlogTitle: '// 03. NOTES D’INGÉNIERIE & KERNEL LOGS',
+    secContribTitle: '// 03. CONTRIBUTIONS AU NOYAU LINUX',
+    secContribDesc: 'Correctifs soumis et acceptés dans le noyau Linux upstream, axés sur la stabilité matérielle et la compatibilité.',
+    secBlogTitle: '// 04. NOTES D’INGÉNIERIE & KERNEL LOGS',
     secBlogDesc: 'Articles approfondis et analyses d’architecture sur le développement bare-metal, z/OS, les noyaux et la sécurité.',
+    btnInspect: '▮ INSPECTER LE CERTIFICAT →',
+    btnReadDispatch: '▮ LIRE L’ARTICLE COMPLET →',
     footerArticle: 'Article (DOI)',
-    certAllStarSummary: 'Plus haut niveau de reconnaissance du programme IBM Z Xplore, validant la maîtrise de z/OS, Enterprise COBOL, JCL, USS, REXX/Python et de l’automatisation Ansible.',
+    contribs: {
+      'contrib-nouveau': [
+        'INTÉGRÉ AU FLUX DRM',
+        'Corrige la création de canal Copy Engine sur les GPU pré-Kepler',
+        'Sélectionne le canal privilégié uniquement à partir de Kepler, évitant l’erreur -EINVAL sur les anciens GPU.',
+        'Voir le commit upstream ↗',
+        'Backports soumis pour les branches stable 6.12, 6.18 et 7.3.',
+      ],
+      'contrib-acpi': [
+        'ACCEPTÉ POUR LINUX 7.5',
+        'Ajoute un quirk C-state pour la carte mère HA0QING A520',
+        'Limite le CPU à C1 sur cette carte pour éviter les blocages et la corruption mémoire lors des transitions profondes.',
+        'Voir la confirmation ↗',
+        'Intégré pour la série Linux 7.5.',
+      ],
+    },
+    certs: {
+      'ibm-z-allstar': ['IBM Z Xplore – All-Star', 'Maîtrise Mainframe Niveau Maximal', 'Plus haut niveau du programme IBM Z Xplore, validant la maîtrise de z/OS, Enterprise COBOL, JCL, USS, REXX/Python et Ansible.'],
+      'ibm-z-advanced': ['IBM Z Xplore – Advanced', 'Mainframe & Automatisation', 'Compétences avancées en Enterprise COBOL, automatisation z/OS avec Ansible, gestion des datasets et sécurité.'],
+      'ibm-cobol-vscode': ['Enterprise COBOL with VSCode', 'Outillage Moderne Mainframe', 'Développement, compilation et débogage Enterprise COBOL avec Zowe CLI, VS Code et Git.'],
+      'hackersec-hcp': ['HCP V2 — HackerSec Certified Pentester', 'Sécurité Offensive & Pentest', 'Certification pratique validant des compétences avancées en tests d’intrusion réseau et durcissement défensif.'],
+      'hackersec-ctf-top2': ['Top 2 Overall Ranking — HackerSec CTF', 'Rétro-ingénierie & Binaires', '2e place nationale avec 100 % des défis avancés résolus (Rétro-ingénierie, Exploitation binaire, Cryptographie).'],
+      'nasa-spaceapps': ['NASA Space Apps Challenge — Global Finalist', 'Science Spatiale & Télémétrie', '1re place régionale et Top 40 mondial parmi des milliers d’équipes internationales avec Stellar Narrators.'],
+    },
+    dispatches: {
+      'dispatch-000': ['Analyse et correction d’une régression Copy Engine dans le pilote Linux nouveau', 'Article scientifique publié sur Zenodo (DOI : 10.5281/zenodo.24641037) documentant le commit upstream a2b7b707d75e.'],
+      'dispatch-001': ['Pourquoi le Mainframe z/OS et COBOL dominent encore le monde en 2026', 'Analyse technique de l’architecture derrière 90 % des transactions financières mondiales et des flux JCL, COBOL et Zowe.'],
+      'dispatch-002': ['Construire un noyau x86 de zéro : Du BIOS au Mode Protégé et Rust no_std', 'Retour technique sur la conception de MUNUX en C, Assembleur et Rust no_std.'],
+      'dispatch-003': ['L’état d’esprit offensif en ingénierie bas niveau : Leçons du Top 2 CTF', 'Comment la rétro-ingénierie et l’analyse binaire ELF forment de meilleurs ingénieurs système.'],
+    },
   },
   ja: {
+    bootSkip: '[クリックまたはキーを押してブートをスキップ]',
     navDossier: '01. プロフィール',
     navCerts: '02. 認定資格',
-    navBlog: '03. 技術ブログ',
+    navContrib: '03. LINUX カーネル貢献',
+    navBlog: '04. 技術ブログ',
     navBoard: '▮ ハードウェア層：マザーボード',
     heroRole: 'ソフトウェア＆システムエンジニア',
     heroSubrole: 'メインフレーム (z/OS & COBOL) · 低レイヤー (Rust / C / ASM) · セキュリティ / ペネトレーションテスト',
@@ -161,11 +343,45 @@ const MUNUX_I18N = {
     p4Items: 'NASA Space Apps グローバルファイナリスト (世界Top 40), Bare-Metalテレメトリ, SRE, Docker, PostgreSQL.',
     cliPlaceholder: "'help', 'bio', 'certs', 'blog', 'pcb' を入力...",
     cliHintsLabel: 'クイックコマンド:',
+    secCertsTitle: '// 02. 暗号化認定資格ボールト',
     secCertsDesc: 'ミッションクリティカルなIBMメインフレーム（IBM Z Xplore All-Star）、モダン開発ツール、実践セキュリティ、宇宙工学における公式認定資格。',
-    secBlogTitle: '// 03. エンジニアリング記録 & カーネルログ',
+    secContribTitle: '// 03. LINUX カーネルへの貢献 (UPSTREAM)',
+    secContribDesc: 'ハードウェアの安定性と互換性向上のためにLinuxカーネルへ提出・採択されたパッチ。',
+    secBlogTitle: '// 04. エンジニアリング記録 & カーネルログ',
     secBlogDesc: 'ベアメタル開発、z/OS、OSカーネル、セキュリティに関する技術記事とアーキテクチャ解説。',
+    btnInspect: '▮ 認定資格の詳細 →',
+    btnReadDispatch: '▮ 記事全文を読む →',
     footerArticle: '論文 (DOI)',
-    certAllStarSummary: 'IBM Z Xploreプログラムの最高位認定。z/OS、Enterprise COBOL、JCL、USS、REXX/Python、Ansible自動化における総合的な技術力を証明。',
+    contribs: {
+      'contrib-nouveau': [
+        'DRMツリーへ統合済み',
+        'Pre-Kepler GPUにおけるCopy Engineチャネル生成バグの修正',
+        '特権チャネルの選択をKepler世代以降に限定し、旧世代GPUでの-EINVALエラーを解消して互換パスを維持。',
+        'アップストリームコミットを見る ↗',
+        'stableブランチ 6.12、6.18、7.3 へのバックポートを提出済み。',
+      ],
+      'contrib-acpi': [
+        'LINUX 7.5 向けに採択',
+        'HA0QING A520 マザーボード用 C-state クワークの追加',
+        '深いスリープ状態への遷移に伴うフリーズやメモリ破壊を防ぐため、同ボード上のCPUをC1に制限。',
+        'メンテナー承認メールを見る ↗',
+        'Linux 7.5 シリーズ向けに適用済み。',
+      ],
+    },
+    certs: {
+      'ibm-z-allstar': ['IBM Z Xplore – All-Star', '最上位エンタープライズ・メインフレーム認定', 'IBM Z Xploreプログラムの最高位認定。z/OS、Enterprise COBOL、JCL、USS、REXX/Python、Ansible自動化における総合的な技術力を証明。'],
+      'ibm-z-advanced': ['IBM Z Xplore – Advanced', 'メインフレーム & 自動化技術', 'Enterprise COBOL、Ansibleによるz/OSインフラ自動化、データセット管理、セキュリティ分離の実践的スキルを認定。'],
+      'ibm-cobol-vscode': ['Enterprise COBOL with VSCode', 'モダン・メインフレーム開発環境', 'Zowe CLI、VS Code、Git連携を用いたEnterprise COBOLの開発・コンパイル・デバッグ技術を習得。'],
+      'hackersec-hcp': ['HCP V2 — HackerSec Certified Pentester', '攻撃的セキュリティ & ペネトレーションテスト', 'ネットワーク侵入テスト、防御回避、システム堅牢化に関する高度な実践スキルを証明する実技認定。'],
+      'hackersec-ctf-top2': ['Top 2 Overall Ranking — HackerSec CTF', 'リバースエンジニアリング & バイナリ解析', '国内総合ランキング2位（全上級課題100%完答：リバースエンジニアリング、バイナリ悪用、フォレンジック、暗号解読）。'],
+      'nasa-spaceapps': ['NASA Space Apps Challenge — Global Finalist', '宇宙科学 & リアルタイムテレメトリ', '地域大会1位および世界数千チーム中のTop 40ファイナリストに選出（Stellar Narratorsプロジェクト）。'],
+    },
+    dispatches: {
+      'dispatch-000': ['Linux nouveauドライバにおけるCopy Engine回帰バグの根本原因分析と修正', 'Zenodo公開論文（DOI: 10.5281/zenodo.24641037）。Linuxカーネルへのアップストリームコミット a2b7b707d75e を解説。'],
+      'dispatch-001': ['2026年においてもIBMメインフレーム z/OS と COBOL が世界を支え続ける理由', '世界の金融取引の90%を支えるアーキテクチャと、z/OS上のモダンなJCL・COBOL・Zoweワークフローの技術解説。'],
+      'dispatch-002': ['ゼロから作るx86カーネル：BIOSからプロテクトモード、Rust no_stdまで', 'C言語・アセンブリ・Rust no_stdで設計した教育用カーネルMUNUXの開発記録。'],
+      'dispatch-003': ['低レイヤー開発における攻撃的思考：CTF国内2位からの教訓', 'リバースエンジニアリングやELFバイナリ解析がシステムエンジニアリング力をどう高めるか。'],
+    },
   },
 };
 
@@ -195,8 +411,10 @@ function applyMunuxLang(lang) {
     if (el && html !== undefined) el.innerHTML = html;
   };
 
+  setText('#boot > div', dict.bootSkip);
   setText('#nav-btn-dossier', dict.navDossier);
   setText('#nav-btn-certs', dict.navCerts);
+  setText('#nav-btn-contributions', dict.navContrib);
   setText('#nav-btn-blog', dict.navBlog);
   setText('#nav-btn-board', dict.navBoard);
 
@@ -226,13 +444,52 @@ function applyMunuxLang(lang) {
   if (cliInput) cliInput.placeholder = dict.cliPlaceholder;
   setText('.cli-chips-hint span', dict.cliHintsLabel);
 
+  setText('#sec-certs .section-tag', dict.secCertsTitle);
   setText('#sec-certs .section-desc', dict.secCertsDesc);
+  setText('#sec-contributions .section-tag', dict.secContribTitle);
+  setText('#sec-contributions .section-desc', dict.secContribDesc);
   setText('#sec-dispatches .section-tag', dict.secBlogTitle);
   setText('#sec-dispatches .section-desc', dict.secBlogDesc);
   setText('.dossier-footer-links a[href*="zenodo"]', dict.footerArticle);
 
-  const allStarCardSummary = document.querySelector('[data-id="ibm-z-allstar"] .cert-summary');
-  if (allStarCardSummary) allStarCardSummary.textContent = dict.certAllStarSummary;
+  Object.entries(dict.contribs || {}).forEach(([id, [status, title, body, linkTxt, note]]) => {
+    const card = document.getElementById(id);
+    if (!card) return;
+    const st = card.querySelector('.contribution-status');
+    const h3 = card.querySelector('h3');
+    const p = card.querySelector('p');
+    const a = card.querySelector('a');
+    const sm = card.querySelector('small');
+    if (st) st.textContent = status;
+    if (h3) h3.textContent = title;
+    if (p) p.textContent = body;
+    if (a) a.textContent = linkTxt;
+    if (sm) sm.textContent = note;
+  });
+
+  Object.entries(dict.certs || {}).forEach(([id, [title, cat, sum]]) => {
+    const card = document.querySelector(`.cert-card[data-id="${id}"]`);
+    if (!card) return;
+    const tEl = card.querySelector('.cert-title');
+    const cEl = card.querySelector('.cert-cat');
+    const sEl = card.querySelector('.cert-summary');
+    const bEl = card.querySelector('.btn-cert-inspect');
+    if (tEl) tEl.textContent = title;
+    if (cEl) cEl.textContent = cat;
+    if (sEl) sEl.textContent = sum;
+    if (bEl) bEl.textContent = dict.btnInspect;
+  });
+
+  Object.entries(dict.dispatches || {}).forEach(([id, [title, sum]]) => {
+    const card = document.getElementById(id);
+    if (!card) return;
+    const tEl = card.querySelector('.dispatch-title');
+    const sEl = card.querySelector('.dispatch-summary');
+    const bEl = card.querySelector('.btn-read-dispatch');
+    if (tEl) tEl.textContent = title;
+    if (sEl) sEl.textContent = sum;
+    if (bEl) bEl.textContent = dict.btnReadDispatch;
+  });
 
   const sel = document.getElementById('lang-select');
   if (sel) sel.value = lang;

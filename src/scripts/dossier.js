@@ -133,20 +133,6 @@ const CERTIFICATIONS = [
     link: 'https://www.credly.com/organizations/ibm/badges'
   },
   {
-    id: 'ibm-z-concepts',
-    badge: 'IBM · 2026',
-    title: 'IBM Z Xplore – Concepts',
-    issuer: 'IBM',
-    year: '2026',
-    category: 'Mainframe Architecture & Systems',
-    verified: true,
-    hash: '0xIBM-CON-55D12',
-    summary: 'Fundamentos sólidos da arquitetura IBM Z, conceitos estruturais de z/OS, subsistemas Unix System Services (USS) e execução de JCL.',
-    details: 'Compreensão aprofundada da filosofia de alta disponibilidade (99.999% uptime), hardware z16/zSystems, partições lógicas (LPARs), emulação Hercules, canais de E/S, catálogo de datasets e arquitetura de EBCDIC.',
-    skills: ['IBM z/Architecture', 'z/OS Subsystems', 'JCL Fundamentals', 'ISPF', 'USS', 'EBCDIC'],
-    link: 'https://www.credly.com/organizations/ibm/badges'
-  },
-  {
     id: 'hackersec-hcp',
     badge: 'HACKERSEC · 2026',
     title: 'HCP V2 — HackerSec Certified Pentester',
@@ -461,6 +447,7 @@ Dominar as técnicas de ataque me tornou uma engenheira que não apenas constró
 function initViewController() {
   const btnDossier = document.getElementById('nav-btn-dossier');
   const btnCerts   = document.getElementById('nav-btn-certs');
+  const btnContributions = document.getElementById('nav-btn-contributions');
   const btnBlog    = document.getElementById('nav-btn-blog');
   const btnBoard   = document.getElementById('nav-btn-board');
   const btnReturn  = document.getElementById('board-return-btn');
@@ -500,6 +487,13 @@ function initViewController() {
     btnCerts.addEventListener('click', () => {
       switchView('dossier');
       document.getElementById('sec-certs')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  if (btnContributions) {
+    btnContributions.addEventListener('click', () => {
+      switchView('dossier');
+      document.getElementById('sec-contributions')?.scrollIntoView({ behavior: 'smooth' });
     });
   }
 

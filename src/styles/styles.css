@@ -916,12 +916,39 @@ html, body {
     min-height: 100%;
   }
 
+  #view-dossier {
+    position: relative;
+    inset: auto;
+    min-height: calc(100vh - 48px);
+    overflow: visible;
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .dossier-footer-links {
+    flex-wrap: wrap;
+  }
+
   #board {
     position: relative;
     inset: auto;
     min-height: 100vh;
     padding: 1rem 0.5rem;
     justify-content: flex-start;
+  }
+
+  #view-board {
+    position: relative;
+    inset: auto;
+    overflow: visible;
+    min-height: calc(100vh - 48px);
+  }
+
+  .board-return-floating {
+    position: sticky;
+    top: 8px;
+    left: auto;
+    display: block;
+    margin: 8px 8px 0 auto;
   }
 
   .board-frame {
@@ -1441,6 +1468,17 @@ html, body {
   border-color: var(--amber);
   box-shadow: 0 0 22px rgba(255, 176, 0, 0.18);
 }
+
+.contributions-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1rem; }
+.contribution-card { padding:1.25rem; border:1px solid var(--copper-dim); border-left:3px solid var(--copper); border-radius:4px; background:rgba(6,32,24,.78); box-shadow:0 4px 20px rgba(0,0,0,.35); }
+.contribution-meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; color:var(--silk-dim); font-size:10px; letter-spacing:.06em; }
+.contribution-status { padding:3px 6px; border:1px solid currentColor; border-radius:2px; font-weight:700; }
+.contribution-status.merged { color:#8df0aa; }
+.contribution-status.queued { color:var(--amber-bright); }
+.contribution-card h3 { margin:.9rem 0 .6rem; color:var(--copper-bright); font-size:1rem; line-height:1.4; }
+.contribution-card p { color:var(--silk); font-size:.82rem; line-height:1.6; margin-bottom:.85rem; }
+.contribution-card a { color:var(--amber-bright); font-size:.8rem; }
+.contribution-card small { display:block; margin-top:.7rem; color:var(--silk-dim); font-size:.7rem; line-height:1.5; }
 
 .cert-card {
   background: rgba(6, 32, 24, 0.75);

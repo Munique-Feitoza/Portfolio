@@ -780,10 +780,12 @@ function runBoot(onComplete) {
   const timer = setTimeout(finish, total);
 
   if (boot) {
-    boot.addEventListener('click', () => {
+    const skipBoot = () => {
       clearTimeout(timer);
       finish();
-    });
+    };
+    boot.addEventListener('click', skipBoot, { once: true });
+    boot.addEventListener('touchstart', skipBoot, { once: true, passive: true });
     window.addEventListener('keydown', (e) => {
       if (!completed && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
         clearTimeout(timer);
