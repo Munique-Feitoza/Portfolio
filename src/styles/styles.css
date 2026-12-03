@@ -105,13 +105,14 @@ html, body {
 /* ──────────────────────────────────────────────────────────────────────── */
 
 #board {
-  position: fixed;
+  position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-bottom: 52px;
+  padding-top: 22px;
+  padding-bottom: 48px;
   box-sizing: border-box;
   background:
     radial-gradient(ellipse at 50% 45%, #0e4d35 0%, #062018 70%, #020c07 100%);

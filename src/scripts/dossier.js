@@ -456,13 +456,19 @@ function initViewController() {
   const viewDossier = document.getElementById('view-dossier');
   const viewBoard   = document.getElementById('view-board');
 
-  function switchView(mode) {
+  function setActiveNav(activeBtn) {
+    document.querySelectorAll('.hud-nav .hud-pill').forEach(b => b.classList.remove('active'));
+    if (activeBtn) activeBtn.classList.add('active');
+  }
+
+  function switchView(mode, activeBtn) {
     sfx.playRelay();
     if (mode === 'board') {
       viewDossier.classList.remove('active');
       viewBoard.classList.add('active');
       window.location.hash = '#board';
       document.body.classList.add('board-mode');
+      setActiveNav(btnBoard);
       if (typeof window.resumeBoardAnimation === 'function') {
         window.resumeBoardAnimation();
       }
@@ -470,6 +476,7 @@ function initViewController() {
       viewBoard.classList.remove('active');
       viewDossier.classList.add('active');
       document.body.classList.remove('board-mode');
+      setActiveNav(activeBtn || btnDossier);
       if (typeof window.pauseBoardAnimation === 'function') {
         window.pauseBoardAnimation();
       }
@@ -478,28 +485,28 @@ function initViewController() {
 
   if (btnDossier) {
     btnDossier.addEventListener('click', () => {
-      switchView('dossier');
+      switchView('dossier', btnDossier);
       document.getElementById('sec-bio')?.scrollIntoView({ behavior: 'smooth' });
     });
   }
 
   if (btnCerts) {
     btnCerts.addEventListener('click', () => {
-      switchView('dossier');
+      switchView('dossier', btnCerts);
       document.getElementById('sec-certs')?.scrollIntoView({ behavior: 'smooth' });
     });
   }
 
   if (btnContributions) {
     btnContributions.addEventListener('click', () => {
-      switchView('dossier');
+      switchView('dossier', btnContributions);
       document.getElementById('sec-contributions')?.scrollIntoView({ behavior: 'smooth' });
     });
   }
 
   if (btnBlog) {
     btnBlog.addEventListener('click', () => {
-      switchView('dossier');
+      switchView('dossier', btnBlog);
       document.getElementById('sec-dispatches')?.scrollIntoView({ behavior: 'smooth' });
     });
   }
@@ -682,8 +689,13 @@ function initCliTerminal() {
   const cliOutput = document.getElementById('cli-output');
   if (!cliInput || !cliOutput) return;
 
+  const getCliDict = () => {
+    const lang = localStorage.getItem('munux_lang') || 'pt';
+    return (window.MUNUX_CLI_I18N && window.MUNUX_CLI_I18N[lang]) || null;
+  };
+
   const COMMANDS = {
-    help: () => `
+    help: () => (getCliDict()?.help) || `
 Comandos disponíveis no terminal MUNUX:
   [bio]         - Exibe o dossiê profissional de Munique Feitoza
   [certs]       - Lista as certificações e credenciais verificadas
@@ -695,7 +707,7 @@ Comandos disponíveis no terminal MUNUX:
   [contact]     - Informações de contato e links diretos
   [clear]       - Limpa o terminal de comando
 `,
-    bio: () => `
+    bio: () => (getCliDict()?.bio) || `
 OPERADOR: Munique Feitoza
 PAPEL:    Software & Systems Engineer
 FOCO:     Mainframe (IBM z/OS, COBOL, JCL) · Low-Level (Rust, C, Assembly) · Pentest (HCP V2) · SRE
@@ -709,13 +721,13 @@ RESUMO:   Engenheira solo e fundadora com histórico comprovado em sistemas de m
       const idx = parseInt(arg, 10) - 1;
       if (DISPATCHES[idx]) {
         openDispatchModal(DISPATCHES[idx]);
-        return `Abrindo despacho [${idx + 1}]: ${DISPATCHES[idx].title}...`;
+        return `${getCliDict()?.opening || 'Abrindo despacho'} [${idx + 1}]: ${DISPATCHES[idx].title}...`;
       }
-      return 'Uso: read 1, read 2 ou read 3';
+      return getCliDict()?.readUsage || 'Uso: read 1, read 2 ou read 3';
     },
     pcb: () => {
       document.getElementById('nav-btn-board')?.click();
-      return 'Chaveando barramento para CAMADA FÍSICA (PCB)...';
+      return getCliDict()?.pcbSwitch || 'Chaveando barramento para CAMADA FÍSICA (PCB)...';
     },
     neofetch: () => `
    ___  __  __ _  _ _  _ _  _    OS:        MUNUX Bare-Metal 2.0
@@ -723,14 +735,14 @@ RESUMO:   Engenheira solo e fundadora com histórico comprovado em sistemas de m
   | |\\/| ||  |_|| .\` || |_|| |   UPTIME:    99.999%
   |_|  |_||____||_|\\_||____|_|   PACKAGES:  Rust, C99, COBOL, ASM, Python
                                  MEMORY:    64GB DDR5 ECC
-                                 SECURITY:  HCP V2 / Top 2 CTF Nacional
+                                 SECURITY:  HCP V2 / Top 2 CTF
                                  SPACE:     NASA Space Apps Global Finalist
 `,
     matrix: () => {
       sfx.playBeep(1200, 0.15, 'square');
       return '01001101 01010101 01001110 01010101 01011000 // PACKET CAPTURE OK // LATENCY: 0.12ms';
     },
-    contact: () => `
+    contact: () => (getCliDict()?.contact) || `
 E-MAIL:   muniquefeitoz4@gmail.com
 LINKEDIN: linkedin.com/in/munique-feitoza-77034b231/
 GITHUB:   github.com/Munique-Feitoza
@@ -761,7 +773,8 @@ LOCAL:    Rio de Janeiro, RJ (Disponível para Remoto / Híbrido / Realocação)
       if (COMMANDS[cmd]) {
         responseText = COMMANDS[cmd](args.join(' '));
       } else {
-        responseText = `Comando não reconhecido: "${cmd}". Digite 'help' para comandos.`;
+        const errTmpl = getCliDict()?.unknownCmd || 'Comando não reconhecido: "{cmd}". Digite \'help\'.';
+        responseText = errTmpl.replace('{cmd}', cmd);
       }
 
       if (responseText) {
