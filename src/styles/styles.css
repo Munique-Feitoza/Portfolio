@@ -23,8 +23,8 @@
   --chip-body:     #14140e;
   --chip-bevel:    #2a2a1f;
 
-  --font-mono:  'JetBrains Mono', ui-monospace, 'Courier New', monospace;
-  --font-crt:   'VT323', 'Courier New', monospace;
+  --font-mono:  'JetBrains Mono', 'Noto Sans JP', ui-monospace, 'Courier New', monospace;
+  --font-crt:   'VT323', 'Noto Sans JP', 'Courier New', monospace;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }

@@ -95,7 +95,7 @@ const MUNUX_I18N = {
     secCertsDesc: 'Verified official credentials in mission-critical IBM Mainframe architecture (IBM Z Xplore All-Star), modern tooling, practical offensive security, and space engineering.',
     secContribTitle: '// 03. LINUX KERNEL CONTRIBUTIONS',
     secContribDesc: 'Patches submitted and accepted in upstream Linux kernel development, focused on hardware stability and compatibility.',
-    secBlogTitle: '// 04. ENGINEERING DISPATCHES & KERNEL LOGS',
+    secBlogTitle: '// 04. TECHNISCHE BERICHTE & KERNEL-LOGS',
     secBlogDesc: 'In-depth articles, architecture notes, and no-fluff breakdowns on bare-metal development, z/OS, kernels, and offensive security.',
     btnInspect: '▮ INSPECT CREDENTIAL →',
     btnReadDispatch: '▮ READ FULL LOG [EXPAND] →',
@@ -158,7 +158,7 @@ const MUNUX_I18N = {
     secCertsDesc: 'Offiziell verifizierte Zertifizierungen für geschäftskritische IBM-Mainframe-Architektur (IBM Z Xplore All-Star), modernes Tooling, praktische IT-Sicherheit und Raumfahrttechnik.',
     secContribTitle: '// 03. LINUX-KERNEL-BEITRÄGE (UPSTREAM)',
     secContribDesc: 'Eingereichte und akzeptierte Patches für den Linux-Kernel mit Fokus auf Hardware-Stabilität und Kompatibilität.',
-    secBlogTitle: '// 04. ENGINEERING DISPATCHES & KERNEL LOGS',
+    secBlogTitle: '// 04. TECHNISCHE BERICHTE & KERNEL-LOGS',
     secBlogDesc: 'Fundierte Artikel und Architekturanalysen über Bare-Metal-Entwicklung, z/OS, Kernel und IT-Sicherheit.',
     btnInspect: '▮ ZERTIFIKAT PRÜFEN →',
     btnReadDispatch: '▮ VOLLSTÄNDIGEN LOG LESEN →',
@@ -471,13 +471,22 @@ function applyMunuxLang(lang) {
     const card = document.querySelector(`.cert-card[data-id="${id}"]`);
     if (!card) return;
     const tEl = card.querySelector('.cert-title');
-    const cEl = card.querySelector('.cert-cat');
+    const cEl = card.querySelector('.cert-category');
     const sEl = card.querySelector('.cert-summary');
     const bEl = card.querySelector('.btn-cert-inspect');
+    const badgeEl = card.querySelector('.cert-badge');
     if (tEl) tEl.textContent = title;
     if (cEl) cEl.textContent = cat;
     if (sEl) sEl.textContent = sum;
     if (bEl) bEl.textContent = dict.btnInspect;
+    if (badgeEl && id === 'hackersec-ctf-top2') {
+      const badgeMap = { pt: 'TOP 2 NACIONAL', en: 'TOP 2 NATIONAL', de: 'PLATZ 2 NATIONAL', es: 'TOP 2 NACIONAL', fr: 'TOP 2 NATIONAL', ja: '国内2位' };
+      badgeEl.textContent = badgeMap[lang] || 'TOP 2 NATIONAL';
+    }
+    if (badgeEl && id === 'nasa-spaceapps') {
+      const badgeMap = { pt: 'NASA · FINALISTA GLOBAL', en: 'NASA · GLOBAL FINALIST', de: 'NASA · WELTFINALIST', es: 'NASA · FINALISTA GLOBAL', fr: 'NASA · FINALISTE MONDIAL', ja: 'NASA · 世界ファイナリスト' };
+      badgeEl.textContent = badgeMap[lang] || 'NASA · GLOBAL FINALIST';
+    }
   });
 
   Object.entries(dict.dispatches || {}).forEach(([id, [title, sum]]) => {
