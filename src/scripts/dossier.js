@@ -578,12 +578,23 @@ function openCertModal(cert) {
   const modal = document.getElementById('cert-modal');
   if (!modal) return;
 
-  document.getElementById('cm-title').textContent = cert.title;
-  document.getElementById('cm-badge').textContent = cert.badge;
+  const lang = localStorage.getItem('munux_lang') || 'pt';
+  const card = document.querySelector(`.cert-card[data-id="${cert.id}"]`);
+  const trTitle = card?.querySelector('.cert-title')?.textContent || cert.title;
+  const trCat = card?.querySelector('.cert-category')?.textContent || cert.category;
+  const trSum = card?.querySelector('.cert-summary')?.textContent || cert.summary;
+  const trBadge = card?.querySelector('.cert-badge')?.textContent || cert.badge;
+  const uiLabels = window.MUNUX_UI_LABELS?.[lang] || {};
+
+  document.getElementById('cm-title').textContent = trTitle;
+  document.getElementById('cm-badge').textContent = trBadge;
   document.getElementById('cm-hash').textContent = cert.hash;
-  document.getElementById('cm-category').textContent = cert.category;
-  document.getElementById('cm-summary').textContent = cert.summary;
-  document.getElementById('cm-details').textContent = cert.details;
+  document.getElementById('cm-category').textContent = trCat;
+  document.getElementById('cm-summary').textContent = trSum;
+  document.getElementById('cm-details').textContent = (lang === 'pt' ? cert.details : trSum);
+  modal.querySelectorAll('.modal-close-btn').forEach(b => {
+    if (uiLabels.closeModal) b.textContent = uiLabels.closeModal;
+  });
   
   const skillsContainer = document.getElementById('cm-skills');
   skillsContainer.innerHTML = cert.skills.map(s => `<span class="skill-tag">${s}</span>`).join('');
@@ -636,9 +647,17 @@ function openDispatchModal(dispatch) {
   const modal = document.getElementById('dispatch-modal');
   if (!modal) return;
 
+  const lang = localStorage.getItem('munux_lang') || 'pt';
+  const card = document.getElementById(dispatch.id);
+  const trTitle = card?.querySelector('.dispatch-title')?.textContent || dispatch.title;
+  const uiLabels = window.MUNUX_UI_LABELS?.[lang] || {};
+
   document.getElementById('dm-ref').textContent = dispatch.ref;
   document.getElementById('dm-date').textContent = `${dispatch.date} · ${dispatch.readTime}`;
-  document.getElementById('dm-title').textContent = dispatch.title;
+  document.getElementById('dm-title').textContent = trTitle;
+  modal.querySelectorAll('.modal-close-btn').forEach(b => {
+    if (uiLabels.closeModal) b.textContent = uiLabels.closeModal;
+  });
 
   // Simple Markdown parsing for headers, code blocks, bold, quotes
   const parsedContent = formatMarkdown(dispatch.content);

@@ -564,16 +564,126 @@ function applyMunuxLang(lang) {
     if (bEl) bEl.textContent = dict.btnReadDispatch;
   });
 
-  const sel = document.getElementById('lang-select');
-  if (sel) sel.value = lang;
+  const trigger = document.getElementById('lang-trigger');
+  const labelsMap = { pt: '🇧🇷 PT ▾', en: '🇺🇸 EN ▾', de: '🇩🇪 DE ▾', es: '🇪🇸 ES ▾', fr: '🇫🇷 FR ▾', ja: '🇯🇵 JA ▾' };
+  if (trigger) trigger.textContent = labelsMap[lang] || '🇧🇷 PT ▾';
+  document.querySelectorAll('.lang-option').forEach((opt) => {
+    opt.classList.toggle('active', opt.dataset.lang === lang);
+  });
 }
+
+window.MUNUX_UI_LABELS = {
+  pt: { close: '▮ FECHAR', closeModal: '▮ FECHAR [ESC]', openRepo: 'ABRIR REPO →', comingSoon: 'EM BREVE' },
+  en: { close: '▮ CLOSE', closeModal: '▮ CLOSE [ESC]', openRepo: 'OPEN REPO →', comingSoon: 'COMING SOON' },
+  de: { close: '▮ SCHLIESSEN', closeModal: '▮ SCHLIESSEN [ESC]', openRepo: 'REPO ÖFFNEN →', comingSoon: 'BALD VERFÜGBAR' },
+  es: { close: '▮ CERRAR', closeModal: '▮ CERRAR [ESC]', openRepo: 'ABRIR REPO →', comingSoon: 'PRÓXIMAMENTE' },
+  fr: { close: '▮ FERMER', closeModal: '▮ FERMER [ESC]', openRepo: 'OUVRIR REPO →', comingSoon: 'BIENTÔT' },
+  ja: { close: '▮ 閉じる', closeModal: '▮ 閉じる [ESC]', openRepo: 'リポジトリを開く →', comingSoon: '準備中' },
+};
+
+window.MUNUX_CHIPS_I18N = {
+  pt: {
+    cpu: { sub: 'ENGENHEIRA DE SOFTWARE & SISTEMAS', desc: 'Engenheira de Software & Sistemas com foco em sistemas de missão crítica, Mainframe (IBM z/OS, COBOL, JCL), programação de baixo nível (Linux Internals, Rust, C, Assembly), telemetria bare-metal e confiabilidade operacional (SRE/Platform).' },
+    ram: { sub: 'memória alta velocidade · 6400MT/s', desc: 'Barramento de memória de alta velocidade com ECC e baixa latência para cargas críticas de sistemas operacionais, emulação de mainframes e processamento concorrente em tempo real.' },
+    'munux-os': { sub: 'OS & Mainframe · C/Rust/COBOL/z/OS', desc: 'Sistema operacional e ambiente low-level feito do zero com kernel monolítico próprio x86 e laboratório integrado de arquiteturas enterprise e Mainframe IBM z/OS (COBOL, JCL, HLASM).' },
+    'munux-books': { sub: 'leitura & tradução · Kotlin', desc: 'App Android (Kotlin + Jetpack Compose) para leitura e tradução inteligente de livros (EPUB e PDF). Traduz capítulos automaticamente com interface ergonômica.' },
+    'reactive-workspace': { sub: 'terminal gamificado · Rust', desc: 'Terminal gamificado para Linux feito em Rust com Ratatui. Combina shell interativo completo com progressão por XP, níveis e painéis de telemetria adaptativa.' },
+    'server-controller': { sub: 'pocket NOC · Rust+Kotlin', desc: 'Pocket NOC: monitoramento e segurança remota com agente leve em Rust (<15MB RAM) e app Android nativo em Kotlin/Jetpack Compose para controle em tempo real.' },
+    obscura: { sub: 'sentinela de segurança · Rust', desc: 'Sentinela de segurança para Linux em Rust com daemon inotify em tempo real e analisador estático de binários ELF x86_64: entropia de Shannon e extração de IoCs.' },
+    spectrum: { sub: 'apoio neurodivergente · Java/Android', desc: 'Aplicativo nativo Android em Java para suporte e autorregulação neurodivergente (TEA/TDAH/ansiedade) com prancha CAA, roda das emoções e widgets.' },
+    'net-tools-py': { sub: 'analisador de rede · Python', desc: 'Suite de ferramentas de rede, scanner de portas TCP/UDP e análise de pacotes com sockets puros em Python para diagnóstico e automação.' },
+    contact: { sub: 'header de contato · 115200 baud', desc: 'Quer falar comigo? Cada pino do header tem seu protocolo — escolha o canal abaixo.' },
+  },
+  en: {
+    cpu: { sub: 'SOFTWARE & SYSTEMS ENGINEER', desc: 'Software & Systems Engineer focused on mission-critical systems, Mainframe (IBM z/OS, COBOL, JCL), low-level architecture (Linux internals, Rust, C, Assembly), bare-metal telemetry, and operational resilience (SRE/Platform).' },
+    ram: { sub: 'high-speed memory · 6400MT/s', desc: 'High-speed memory bus with ECC and low latency for critical OS workloads, mainframe emulation, and real-time concurrent systems.' },
+    'munux-os': { sub: 'OS & Mainframe · C/Rust/COBOL/z/OS', desc: 'Educational OS and low-level system built from scratch with a custom x86 monolithic kernel and an integrated enterprise Mainframe IBM z/OS lab (COBOL, JCL, HLASM).' },
+    'munux-books': { sub: 'read & translate · Kotlin', desc: 'Android app (Kotlin + Jetpack Compose) to read and translate EPUB and PDF books with automated chapter translation and ergonomic reader typography.' },
+    'reactive-workspace': { sub: 'gamified terminal · Rust', desc: 'Gamified terminal for Linux built in Rust with Ratatui. Features an interactive shell with XP progression, quests, and adaptive telemetry panels.' },
+    'server-controller': { sub: 'pocket NOC · Rust+Kotlin', desc: 'Pocket NOC: lightweight infrastructure monitoring and security solution featuring a low-footprint Rust server agent (<15MB RAM) and native Android Jetpack Compose controller.' },
+    obscura: { sub: 'security sentinel · Rust', desc: 'Linux security sentinel in Rust with real-time inotify monitoring and static x86_64 ELF binary analysis: Shannon entropy check, IoC extraction, and threat isolation.' },
+    spectrum: { sub: 'neurodivergent aide · Java/Android', desc: 'Native Android application in Java for neurodivergent support and self-regulation (ASD/ADHD/anxiety) with AAC board, emotion wheel, and glanceable widgets.' },
+    'net-tools-py': { sub: 'network analyzer · Python', desc: 'Network tooling suite, TCP/UDP port scanner, and packet analyzer built with raw Python sockets for route diagnostics and automation.' },
+    contact: { sub: 'contact header · 115200 baud', desc: 'Want to reach me? Each header pin has its own protocol — pick a channel below.' },
+  },
+  de: {
+    cpu: { sub: 'SOFTWARE- & SYSTEMINGENIEURIN', desc: 'Software- & Systemingenieurin mit Fokus auf geschäftskritische Systeme, Mainframe (IBM z/OS, COBOL, JCL), systemnahe Architektur (Linux Internals, Rust, C, Assembly) und SRE/Platform.' },
+    ram: { sub: 'Hochgeschwindigkeitsspeicher · 6400MT/s', desc: 'Schneller ECC-Speicherbus mit geringer Latenz für kritische OS-Workloads, Mainframe-Emulation und Echtzeit-Systeme.' },
+    'munux-os': { sub: 'OS & Mainframe · C/Rust/COBOL/z/OS', desc: 'Von Grund auf entwickeltes Betriebssystem mit eigenem x86-Kernel und integriertem IBM z/OS Mainframe-Labor (COBOL, JCL, HLASM).' },
+    'munux-books': { sub: 'Lesen & Übersetzen · Kotlin', desc: 'Android-App (Kotlin + Jetpack Compose) zum Lesen und automatischen Übersetzen von EPUB- und PDF-Büchern mit ergonomischer Lesedarstellung.' },
+    'reactive-workspace': { sub: 'Gamifiziertes Terminal · Rust', desc: 'Gamifiziertes Linux-Terminal in Rust mit Ratatui: interaktive Shell mit XP-System, Leveln und adaptiven Telemetrie-Panels.' },
+    'server-controller': { sub: 'Pocket NOC · Rust+Kotlin', desc: 'Leichtgewichtiges Server-Monitoring in Rust (<15MB RAM) kombiniert mit einer nativen Android-App (Kotlin/Jetpack Compose) für Echtzeitkontrolle.' },
+    obscura: { sub: 'Sicherheits-Sentinel · Rust', desc: 'Linux-Sicherheitsdaemon in Rust mit Echtzeit-inotify-Überwachung und statischer x86_64-ELF-Binäranalyse (Shannon-Entropie, IoCs).' },
+    spectrum: { sub: 'Neurodivergenz-Hilfe · Java/Android', desc: 'Native Android-App in Java zur Unterstützung bei ASS/ADHS/Angst mit AAC-Kommunikationstafel, Emotionsrad und Widgets.' },
+    'net-tools-py': { sub: 'Netzwerkanalyse · Python', desc: 'Netzwerk-Suite mit TCP/UDP-Portscanner und Paketanalyse auf Basis reiner Python-Sockets.' },
+    contact: { sub: 'Kontakt-Header · 115200 Baud', desc: 'Möchten Sie Kontakt aufnehmen? Wählen Sie unten den gewünschten Kanal.' },
+  },
+  es: {
+    cpu: { sub: 'INGENIERA DE SOFTWARE Y SISTEMAS', desc: 'Ingeniera de Software y Sistemas enfocada en sistemas críticos, Mainframe (IBM z/OS, COBOL, JCL), bajo nivel (Linux Internals, Rust, C, Assembly) y confiabilidad SRE.' },
+    ram: { sub: 'memoria alta velocidad · 6400MT/s', desc: 'Bus de memoria ECC de alta velocidad y baja latencia para cargas críticas de SO, emulación mainframe y sistemas concurrentes.' },
+    'munux-os': { sub: 'OS & Mainframe · C/Rust/COBOL/z/OS', desc: 'Sistema operativo educativo hecho desde cero con kernel monolítico x86 propio y laboratorio integrado IBM z/OS (COBOL, JCL, HLASM).' },
+    'munux-books': { sub: 'leer y traducir · Kotlin', desc: 'App Android (Kotlin + Jetpack Compose) para leer y traducir libros EPUB y PDF automáticamente con tipografía ergonómica.' },
+    'reactive-workspace': { sub: 'terminal gamificada · Rust', desc: 'Terminal gamificada para Linux en Rust con Ratatui: shell interactiva con progresión XP y paneles de telemetría.' },
+    'server-controller': { sub: 'pocket NOC · Rust+Kotlin', desc: 'Pocket NOC: agente ligero en Rust (<15MB RAM) y app Android nativa en Kotlin/Jetpack Compose para control de servidores en tiempo real.' },
+    obscura: { sub: 'centinela de seguridad · Rust', desc: 'Centinela de seguridad Linux en Rust con monitoreo inotify en tiempo real y análisis estático de binarios ELF x86_64.' },
+    spectrum: { sub: 'apoyo neurodivergente · Java/Android', desc: 'App nativa Android en Java para soporte y autorregulación neurodivergente (TEA/TDAH) con tablero CAA, rueda de emociones y widgets.' },
+    'net-tools-py': { sub: 'analizador de red · Python', desc: 'Suite de red, escáner TCP/UDP y analizador de paquetes con sockets puros en Python.' },
+    contact: { sub: 'header de contacto · 115200 baud', desc: '¿Quieres contactarme? Elige el canal que prefieras abajo.' },
+  },
+  fr: {
+    cpu: { sub: 'INGÉNIEURE LOGICIEL & SYSTÈMES', desc: 'Ingénieure Logiciel & Systèmes spécialisée en systèmes critiques, Mainframe (IBM z/OS, COBOL, JCL), bas niveau (Linux, Rust, C, Assembly) et fiabilité SRE.' },
+    ram: { sub: 'mémoire haute vitesse · 6400MT/s', desc: 'Bus mémoire ECC haute vitesse et faible latence pour charges système critiques, émulation mainframe et systèmes temps réel.' },
+    'munux-os': { sub: 'OS & Mainframe · C/Rust/COBOL/z/OS', desc: 'Système d’exploitation éducatif conçu de zéro avec noyau monolithique x86 et laboratoire intégré IBM z/OS (COBOL, JCL, HLASM).' },
+    'munux-books': { sub: 'lecture & traduction · Kotlin', desc: 'Application Android (Kotlin + Jetpack Compose) pour lire et traduire automatiquement des livres EPUB et PDF.' },
+    'reactive-workspace': { sub: 'terminal gamifié · Rust', desc: 'Terminal gamifié pour Linux en Rust avec Ratatui : shell interactif, progression XP et panneaux de télémétrie.' },
+    'server-controller': { sub: 'pocket NOC · Rust+Kotlin', desc: 'Pocket NOC : agent serveur léger en Rust (<15 Mo RAM) et application Android native Kotlin/Jetpack Compose.' },
+    obscura: { sub: 'sentinelle sécurité · Rust', desc: 'Sentinelle de sécurité Linux en Rust avec surveillance inotify en temps réel et analyse statique de binaires ELF x86_64.' },
+    spectrum: { sub: 'aide neurodivergente · Java/Android', desc: 'Application Android native en Java pour le soutien neurodivergent (TSA/TDAH) avec tableau CAA et widgets.' },
+    'net-tools-py': { sub: 'analyseur réseau · Python', desc: 'Suite réseau, scanner TCP/UDP et analyseur de paquets en Python pur.' },
+    contact: { sub: 'connecteur de contact · 115200 baud', desc: 'Vous souhaitez me contacter ? Choisissez un canal ci-dessous.' },
+  },
+  ja: {
+    cpu: { sub: 'ソフトウェア＆システムエンジニア', desc: 'ミッションクリティカルシステム、メインフレーム（IBM z/OS、COBOL、JCL）、低レイヤー開発（Linux、Rust、C、Assembly）、SREを専門とするエンジニア。' },
+    ram: { sub: '高速ECCメモリ · 6400MT/s', desc: 'OSカーネル処理、メインフレームエミュレーション、リアルタイム並列処理向けの低遅延・高速ECCメモリバス。' },
+    'munux-os': { sub: 'OS & メインフレーム · C/Rust/COBOL/z/OS', desc: '独自x86モノリシックカーネルとIBM z/OS（COBOL、JCL、HLASM）学習ラボを統合したゼロから構築のOS研究プロジェクト。' },
+    'munux-books': { sub: '読書＆翻訳 · Kotlin', desc: 'EPUB・PDF書籍を章ごとに自動翻訳しながら快適に読めるAndroidアプリ（Kotlin + Jetpack Compose）。' },
+    'reactive-workspace': { sub: 'ゲーミフィケーション端末 · Rust', desc: 'RustとRatatuiで作られたLinux向けゲーミフィケーションターミナル。XP成長システムとテレメトリ表示を搭載。' },
+    'server-controller': { sub: 'ポケットNOC · Rust+Kotlin', desc: '超軽量Rustサーバーエージェント（<15MB RAM）とKotlin/Jetpack Compose製Android管理アプリによるリアルタイム監視ツール。' },
+    obscura: { sub: 'セキュリティ監視 · Rust', desc: 'inotifyによるリアルタイム監視とx86_64 ELFバイナリ静的解析（エントロピー計算・IoC抽出）を備えたRust製Linux防御ツール。' },
+    spectrum: { sub: 'ニューロダイバーシティ支援 · Java/Android', desc: 'ASD/ADHD等の自己調整を支援するJava製ネイティブAndroidアプリ（AACコミュニケーションボード、感情ホイール、ウィジェット搭載）。' },
+    'net-tools-py': { sub: 'ネットワーク解析 · Python', desc: '生Pythonソケットで構築したTCP/UDPポートスキャナおよびパケット・経路診断スイート。' },
+    contact: { sub: '連絡先ヘッダー · 115200 baud', desc: 'ご連絡は以下のチャネルからお気軽にどうぞ。' },
+  },
+};
 
 document.addEventListener('DOMContentLoaded', () => {
   const initialLang = detectDefaultLang();
-  const sel = document.getElementById('lang-select');
-  if (sel) {
-    sel.value = initialLang;
-    sel.addEventListener('change', (e) => applyMunuxLang(e.target.value));
+  const trigger = document.getElementById('lang-trigger');
+  const menu = document.getElementById('lang-menu');
+
+  if (trigger && menu) {
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      trigger.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    menu.querySelectorAll('.lang-option').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        applyMunuxLang(opt.dataset.lang);
+        menu.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menu.hidden && !e.target.closest('#lang-dropdown')) {
+        menu.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
+
   applyMunuxLang(initialLang);
 });

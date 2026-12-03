@@ -42,14 +42,17 @@
     </nav>
 
     <div class="hud-right">
-      <select id="lang-select" class="hud-pill hud-pill-dim" aria-label="Language" style="cursor:pointer;">
-        <option value="pt">🇧🇷 PT</option>
-        <option value="en">🇺🇸 EN</option>
-        <option value="de">🇩🇪 DE</option>
-        <option value="es">🇪🇸 ES</option>
-        <option value="fr">🇫🇷 FR</option>
-        <option value="ja">🇯🇵 JA</option>
-      </select>
+      <div id="lang-dropdown" class="lang-dropdown">
+        <button id="lang-trigger" class="hud-pill lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">🇧🇷 PT ▾</button>
+        <div id="lang-menu" class="lang-menu" role="listbox" hidden>
+          <button class="lang-option" type="button" data-lang="pt">🇧🇷 PT · Português</button>
+          <button class="lang-option" type="button" data-lang="en">🇺🇸 EN · English</button>
+          <button class="lang-option" type="button" data-lang="de">🇩🇪 DE · Deutsch</button>
+          <button class="lang-option" type="button" data-lang="es">🇪🇸 ES · Español</button>
+          <button class="lang-option" type="button" data-lang="fr">🇫🇷 FR · Français</button>
+          <button class="lang-option" type="button" data-lang="ja">🇯🇵 JA · 日本語</button>
+        </div>
+      </div>
       <button id="nav-btn-sfx" class="hud-pill hud-pill-dim" type="button">🔈 SFX: OFF</button>
       <a href="./assets/curriculo-munique-feitoza.pdf" download class="hud-pill hud-pill-dim">CV PT</a>
       <a href="./assets/curriculo-munique-feitoza-en.pdf" download class="hud-pill hud-pill-dim">CV EN</a>

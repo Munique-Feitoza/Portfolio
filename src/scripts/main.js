@@ -1639,10 +1639,20 @@ function showDatasheet(chip) {
   const linkEl   = document.getElementById('ds-link');
   const contacts = document.getElementById('ds-contacts');
 
+  const lang = localStorage.getItem('munux_lang') || 'pt';
+  const i18nChip = window.MUNUX_CHIPS_I18N?.[lang]?.[chip.id];
+  const uiLabels = window.MUNUX_UI_LABELS?.[lang] || {};
+
   partEl.textContent  = chip.part || '';
   titleEl.textContent = chip.name;
-  subEl.textContent   = chip.sub || '';
-  renderDescription(descEl, chip.description);
+  subEl.textContent   = (i18nChip && i18nChip.sub) || chip.sub || '';
+  if (i18nChip && i18nChip.desc) {
+    descEl.textContent = i18nChip.desc;
+  } else {
+    renderDescription(descEl, chip.description);
+  }
+  const dsClose = document.getElementById('ds-close');
+  if (dsClose && uiLabels.close) dsClose.textContent = uiLabels.close;
 
   stackEl.innerHTML = '';
   for (const s of (chip.stack || [])) {
@@ -1675,11 +1685,11 @@ function showDatasheet(chip) {
     if (chip.url && chip.url !== '#') {
       linkEl.href = chip.url;
       linkEl.style.display = '';
-      linkEl.textContent = 'OPEN REPO →';
+      linkEl.textContent = uiLabels.openRepo || 'OPEN REPO →';
     } else if (chip.url === '#') {
       linkEl.style.display = '';
       linkEl.removeAttribute('href');
-      linkEl.textContent = 'COMING SOON';
+      linkEl.textContent = uiLabels.comingSoon || 'COMING SOON';
     } else {
       linkEl.style.display = 'none';
     }
