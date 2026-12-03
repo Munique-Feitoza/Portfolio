@@ -763,7 +763,7 @@ RESUMO:   Engenheira solo e fundadora com histórico comprovado em sistemas de m
     },
     contact: () => (getCliDict()?.contact) || `
 E-MAIL:   muniquefeitoz4@gmail.com
-LINKEDIN: linkedin.com/in/munique-feitoza-77034b231/
+LINKEDIN: linkedin.com/in/muniquefeitoza/
 GITHUB:   github.com/Munique-Feitoza
 DOI:      https://doi.org/10.5281/zenodo.24641037
 LATTES:   https://lattes.cnpq.br/3682328283763894

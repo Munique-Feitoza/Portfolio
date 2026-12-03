@@ -395,7 +395,7 @@ window.MUNUX_CLI_I18N = {
   pt: {
     help: `\nComandos disponíveis no terminal MUNUX:\n  [bio]         - Exibe o dossiê profissional de Munique Feitoza\n  [certs]       - Lista as certificações e credenciais verificadas\n  [blog]        - Lista os despachos técnicos e artigos de engenharia\n  [read 1|2|3]  - Abre o despacho correspondente para leitura\n  [pcb]         - Alterna para o modo de hardware interativo (Placa-mãe)\n  [neofetch]    - Exibe o status da arquitetura do sistema\n  [matrix]      - Executa sequência de rastreamento de pacotes\n  [contact]     - Informações de contato e links diretos\n  [clear]       - Limpa o terminal de comando\n`,
     bio: `\nOPERADOR: Munique Feitoza\nPAPEL:    Engenheira de Software & Sistemas\nFOCO:     Mainframe (IBM z/OS, COBOL, JCL) · Low-Level (Rust, C, Assembly) · Pentest (HCP V2) · SRE\nRESUMO:   Engenheira solo e fundadora com histórico comprovado em sistemas de missão crítica,\n          daemons bare-metal, IBM Z Xplore All-Star, Top 2 CTF e finalista global NASA Space Apps.\n`,
-    contact: `\nE-MAIL:   muniquefeitoz4@gmail.com\nLINKEDIN: linkedin.com/in/munique-feitoza-77034b231/\nGITHUB:   github.com/Munique-Feitoza\nDOI:      https://doi.org/10.5281/zenodo.24641037\nLATTES:   https://lattes.cnpq.br/3682328283763894\nTEL:      +55 (21) 99408-9964\nLOCAL:    Rio de Janeiro, RJ (Disponível para Remoto / Híbrido / Realocação)\n`,
+    contact: `\nE-MAIL:   muniquefeitoz4@gmail.com\nLINKEDIN: linkedin.com/in/muniquefeitoza/\nGITHUB:   github.com/Munique-Feitoza\nDOI:      https://doi.org/10.5281/zenodo.24641037\nLATTES:   https://lattes.cnpq.br/3682328283763894\nTEL:      +55 (21) 99408-9964\nLOCAL:    Rio de Janeiro, RJ (Disponível para Remoto / Híbrido / Realocação)\n`,
     opening: 'Abrindo despacho',
     readUsage: 'Uso: read 1, read 2, read 3 ou read 4',
     pcbSwitch: 'Chaveando barramento para CAMADA FÍSICA (PCB)...',
@@ -404,7 +404,7 @@ window.MUNUX_CLI_I18N = {
   en: {
     help: `\nAvailable commands in MUNUX terminal:\n  [bio]         - Show Munique Feitoza's engineering dossier\n  [certs]       - List verified certifications & credentials\n  [blog]        - List technical dispatches & articles\n  [read 1|2|3]  - Open the corresponding article\n  [pcb]         - Switch to interactive hardware mode (Mainboard)\n  [neofetch]    - Display system architecture status\n  [matrix]      - Run packet trace sequence\n  [contact]     - Contact info & direct links\n  [clear]       - Clear terminal output\n`,
     bio: `\nOPERATOR: Munique Feitoza\nROLE:     Software & Systems Engineer\nFOCUS:    Mainframe (IBM z/OS, COBOL, JCL) · Low-Level (Rust, C, Assembly) · Pentest (HCP V2) · SRE\nSUMMARY:  Founding systems engineer with proven track record in mission-critical systems,\n          bare-metal daemons, IBM Z Xplore All-Star, #2 CTF, and NASA Space Apps Global Finalist.\n`,
-    contact: `\nEMAIL:    muniquefeitoz4@gmail.com\nLINKEDIN: linkedin.com/in/munique-feitoza-77034b231/\nGITHUB:   github.com/Munique-Feitoza\nDOI:      https://doi.org/10.5281/zenodo.24641037\nLATTES:   https://lattes.cnpq.br/3682328283763894\nPHONE:    +55 (21) 99408-9964\nLOCATION: Rio de Janeiro, Brazil (Open to Remote / Hybrid / Relocation)\n`,
+    contact: `\nEMAIL:    muniquefeitoz4@gmail.com\nLINKEDIN: linkedin.com/in/muniquefeitoza/\nGITHUB:   github.com/Munique-Feitoza\nDOI:      https://doi.org/10.5281/zenodo.24641037\nLATTES:   https://lattes.cnpq.br/3682328283763894\nPHONE:    +55 (21) 99408-9964\nLOCATION: Rio de Janeiro, Brazil (Open to Remote / Hybrid / Relocation)\n`,
     opening: 'Opening dispatch',
     readUsage: 'Usage: read 1, read 2, read 3, or read 4',
     pcbSwitch: 'Switching bus to HARDWARE LAYER (PCB)...',
@@ -413,7 +413,7 @@ window.MUNUX_CLI_I18N = {
   de: {
     help: `\nVerfügbare Befehle im MUNUX-Terminal:\n  [bio]         - Zeigt das Ingenieur-Dossier von Munique Feitoza\n  [certs]       - Listet verifizierte Zertifikate auf\n  [blog]        - Listet technische Berichte & Artikel auf\n  [read 1|2|3]  - Öffnet den entsprechenden Artikel\n  [pcb]         - Wechselt zur interaktiven Hardware-Ansicht (Mainboard)\n  [neofetch]    - Zeigt System- & Architekturstatus\n  [matrix]      - Führt Paket-Trace-Sequenz aus\n  [contact]     - Kontaktinformationen & Links\n  [clear]       - Terminal leeren\n`,
     bio: `\nOPERATOR: Munique Feitoza\nROLLE:    Software- & Systemingenieurin\nFOKUS:    Mainframe (IBM z/OS, COBOL, JCL) · Low-Level (Rust, C, Assembly) · Pentest (HCP V2) · SRE\nPROFIL:   Systemingenieurin mit Erfahrung in geschäftskritischen Systemen, Bare-Metal-Daemons,\n          IBM Z Xplore All-Star, Platz 2 CTF und NASA Space Apps Global Finalist.\n`,
-    contact: `\nE-MAIL:   muniquefeitoz4@gmail.com\nLINKEDIN: linkedin.com/in/munique-feitoza-77034b231/\nGITHUB:   github.com/Munique-Feitoza\nDOI:      https://doi.org/10.5281/zenodo.24641037\nLATTES:   https://lattes.cnpq.br/3682328283763894\nTELEFON:  +55 (21) 99408-9964\nSTANDORT: Rio de Janeiro, Brasilien (Verfügbar für Remote / Hybrid / Umzug)\n`,
+    contact: `\nE-MAIL:   muniquefeitoz4@gmail.com\nLINKEDIN: linkedin.com/in/muniquefeitoza/\nGITHUB:   github.com/Munique-Feitoza\nDOI:      https://doi.org/10.5281/zenodo.24641037\nLATTES:   https://lattes.cnpq.br/3682328283763894\nTELEFON:  +55 (21) 99408-9964\nSTANDORT: Rio de Janeiro, Brasilien (Verfügbar für Remote / Hybrid / Umzug)\n`,
     opening: 'Öffne Bericht',
     readUsage: 'Verwendung: read 1, read 2, read 3 oder read 4',
     pcbSwitch: 'Wechsle zur HARDWARE-EBENE (PCB)...',
@@ -422,7 +422,7 @@ window.MUNUX_CLI_I18N = {
   es: {
     help: `\nComandos disponibles en la terminal MUNUX:\n  [bio]         - Muestra el dossier profesional de Munique Feitoza\n  [certs]       - Lista las certificaciones verificadas\n  [blog]        - Lista los artículos técnicos\n  [read 1|2|3]  - Abre el artículo correspondiente\n  [pcb]         - Cambia al modo hardware interactivo (Placa base)\n  [neofetch]    - Muestra el estado de la arquitectura\n  [matrix]      - Ejecuta secuencia de rastreo de paquetes\n  [contact]     - Información de contacto y enlaces\n  [clear]       - Limpia la terminal\n`,
     bio: `\nOPERADOR: Munique Feitoza\nROL:      Ingeniera de Software y Sistemas\nENFOQUE:  Mainframe (IBM z/OS, COBOL, JCL) · Bajo Nivel (Rust, C, Assembly) · Pentest (HCP V2) · SRE\nRESUMEN:  Ingeniera fundadora con experiencia en sistemas críticos, daemons bare-metal,\n          IBM Z Xplore All-Star, Top 2 CTF y Finalista Global NASA Space Apps.\n`,
-    contact: `\nEMAIL:    muniquefeitoz4@gmail.com\nLINKEDIN: linkedin.com/in/munique-feitoza-77034b231/\nGITHUB:   github.com/Munique-Feitoza\nDOI:      https://doi.org/10.5281/zenodo.24641037\nLATTES:   https://lattes.cnpq.br/3682328283763894\nTEL:      +55 (21) 99408-9964\nLUGAR:    Río de Janeiro, Brasil (Disponible para Remoto / Híbrido / Reubicación)\n`,
+    contact: `\nEMAIL:    muniquefeitoz4@gmail.com\nLINKEDIN: linkedin.com/in/muniquefeitoza/\nGITHUB:   github.com/Munique-Feitoza\nDOI:      https://doi.org/10.5281/zenodo.24641037\nLATTES:   https://lattes.cnpq.br/3682328283763894\nTEL:      +55 (21) 99408-9964\nLUGAR:    Río de Janeiro, Brasil (Disponible para Remoto / Híbrido / Reubicación)\n`,
     opening: 'Abriendo artículo',
     readUsage: 'Uso: read 1, read 2, read 3 o read 4',
     pcbSwitch: 'Cambiando a CAPA FÍSICA (PCB)...',
@@ -431,7 +431,7 @@ window.MUNUX_CLI_I18N = {
   fr: {
     help: `\nCommandes disponibles dans le terminal MUNUX :\n  [bio]         - Affiche le dossier professionnel de Munique Feitoza\n  [certs]       - Liste les certifications vérifiées\n  [blog]        - Liste les articles techniques\n  [read 1|2|3]  - Ouvre l'article correspondant\n  [pcb]         - Passe en mode matériel interactif (Carte mère)\n  [neofetch]    - Affiche l'état de l'architecture système\n  [matrix]      - Exécute une trace réseau\n  [contact]     - Coordonnées et liens directs\n  [clear]       - Efface le terminal\n`,
     bio: `\nOPÉRATEUR : Munique Feitoza\nRÔLE :      Ingénieure Logiciel & Systèmes\nFOCUS :     Mainframe (IBM z/OS, COBOL, JCL) · Bas Niveau (Rust, C, Assembly) · Pentest (HCP V2) · SRE\nRÉSUMÉ :    Ingénieure systèmes experte en architectures critiques, daemons bare-metal,\n            IBM Z Xplore All-Star, Top 2 CTF et Finaliste Mondiale NASA Space Apps.\n`,
-    contact: `\nEMAIL :    muniquefeitoz4@gmail.com\nLINKEDIN : linkedin.com/in/munique-feitoza-77034b231/\nGITHUB :   github.com/Munique-Feitoza\nDOI :      https://doi.org/10.5281/zenodo.24641037\nLATTES :   https://lattes.cnpq.br/3682328283763894\nTÉL :      +55 (21) 99408-9964\nLIEU :     Rio de Janeiro, Brésil (Télétravail / Hybride / Mobilité)\n`,
+    contact: `\nEMAIL :    muniquefeitoz4@gmail.com\nLINKEDIN : linkedin.com/in/muniquefeitoza/\nGITHUB :   github.com/Munique-Feitoza\nDOI :      https://doi.org/10.5281/zenodo.24641037\nLATTES :   https://lattes.cnpq.br/3682328283763894\nTÉL :      +55 (21) 99408-9964\nLIEU :     Rio de Janeiro, Brésil (Télétravail / Hybride / Mobilité)\n`,
     opening: 'Ouverture de l’article',
     readUsage: 'Utilisation : read 1, read 2, read 3 ou read 4',
     pcbSwitch: 'Basculement vers COUCHE MATÉRIELLE (PCB)...',
@@ -440,7 +440,7 @@ window.MUNUX_CLI_I18N = {
   ja: {
     help: `\nMUNUXターミナル 利用可能コマンド:\n  [bio]         - Munique Feitoza の経歴・プロフィールを表示\n  [certs]       - 公式認定資格一覧を表示\n  [blog]        - 技術記事一覧を表示\n  [read 1|2|3]  - 指定した記事を開く\n  [pcb]         - インタラクティブ・ハードウェアモード（マザーボード）へ切替\n  [neofetch]    - システムアーキテクチャ状態を表示\n  [matrix]      - パケットトレースを実行\n  [contact]     - 連絡先・リンクを表示\n  [clear]       - ターミナル出力をクリア\n`,
     bio: `\nオペレーター: Munique Feitoza\n職種:         ソフトウェア＆システムエンジニア\n専門領域:     メインフレーム (IBM z/OS, COBOL, JCL) · 低レイヤー (Rust, C, ASM) · Pentest · SRE\n概要:         ミッションクリティカルシステム、Bare-Metalデーモン開発、IBM Z Xplore All-Star取得、\n              国内CTF 2位、NASA Space Apps グローバルファイナリスト。\n`,
-    contact: `\nE-MAIL:   muniquefeitoz4@gmail.com\nLINKEDIN: linkedin.com/in/munique-feitoza-77034b231/\nGITHUB:   github.com/Munique-Feitoza\nDOI:      https://doi.org/10.5281/zenodo.24641037\nLATTES:   https://lattes.cnpq.br/3682328283763894\nTEL:      +55 (21) 99408-9964\n所在地:   ブラジル・リオデジャネイロ（リモート / 移住可）\n`,
+    contact: `\nE-MAIL:   muniquefeitoz4@gmail.com\nLINKEDIN: linkedin.com/in/muniquefeitoza/\nGITHUB:   github.com/Munique-Feitoza\nDOI:      https://doi.org/10.5281/zenodo.24641037\nLATTES:   https://lattes.cnpq.br/3682328283763894\nTEL:      +55 (21) 99408-9964\n所在地:   ブラジル・リオデジャネイロ（リモート / 移住可）\n`,
     opening: '記事を開いています',
     readUsage: '使い方: read 1, read 2, read 3 または read 4',
     pcbSwitch: 'ハードウェア層（PCB）へ切り替え中...',

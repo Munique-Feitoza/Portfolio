@@ -130,7 +130,7 @@ Tudo cabe em ~75KB total (HTML 2.7KB · CSS 20KB · JS 54KB).
 | Canal     | Link |
 |-----------|------|
 | GitHub    | [github.com/Munique-Feitoza](https://github.com/Munique-Feitoza) |
-| LinkedIn  | [in/munique-feitoza-77034b231](https://www.linkedin.com/in/munique-feitoza-77034b231/) |
+| LinkedIn  | [in/muniquefeitoza](https://www.linkedin.com/in/muniquefeitoza/) |
 | Email     | [muniquefeitoz4@gmail.com](mailto:muniquefeitoz4@gmail.com) |
 
 ---
