@@ -194,7 +194,7 @@ Este despacho resume o artigo científico publicado em **28 de novembro de 2026*
 
 * **Título:** *Root Cause Analysis and Fix of a Copy Engine Channel Regression on Pre-Kepler GPUs in the Linux nouveau Driver*
 * **DOI Oficial:** [10.5281/zenodo.24641037](https://doi.org/10.5281/zenodo.24641037)
-* **Patch Upstream (\`drm/nouveau\`):** Commit \`a2b7b707d75e605d31fb3d85a6b27f8bb2a01413\` (revisado por Dave Airlie e submetido para \`-stable\` 6.12, 6.18 e 7.3)
+* **Patch Upstream (\`drm/nouveau\`):** Commit \`a2b7b707d75e605d31fb3d85a6b27f8bb2a01413\` (revisado por Dave Airlie, integrado no mainline v7.4-rc2+ e submetido para \`-stable\` 6.6, 6.12, 6.18 e 7.3)
 * **Link LKML:** [patch.msgid.link/20261030202809.28723-1-muniquefeitoz4@gmail.com](https://patch.msgid.link/20261030202809.28723-1-muniquefeitoz4@gmail.com)
 
 ---

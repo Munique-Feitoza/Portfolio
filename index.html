@@ -181,14 +181,14 @@
             <h3>Corrige criação de canal Copy Engine em GPUs pré-Kepler</h3>
             <p>Seleciona o canal privilegiado apenas nas gerações Kepler e posteriores, evitando falha <code>-EINVAL</code> em GPUs antigas e preservando o caminho compatível.</p>
             <a href="https://linux.googlesource.com/linux/kernel/git/torvalds/linux/+/a2b7b707d75e605d31fb3d85a6b27f8bb2a01413" target="_blank" rel="noopener noreferrer">Ver commit upstream ↗</a>
-            <small>Backports enviados para revisão nas branches stable 6.12, 6.18 e 7.3.</small>
+            <small>Backports enviados para revisão nas branches stable 6.6, 6.12, 6.18 e 7.3 (mainline v7.4-rc2+).</small>
           </article>
-          <article class="contribution-card" id="contrib-acpi">
-            <div class="contribution-meta"><span class="contribution-status queued">ACEITA COMO MATERIAL PARA 7.5</span><span>ACPI · CPU IDLE</span></div>
-            <h3>Adiciona quirk de C-state para a placa HA0QING A520</h3>
-            <p>Limita a CPU a C1 nessa placa para evitar travamentos e corrupção de memória associados às transições para estados de repouso profundos.</p>
-            <a href="https://lore.kernel.org/linux-acpi/CAJZ5v0hkM4POv0BYo5uDj7g5DonVx8c2jc2XVXEsBkkqCxVZRw@mail.gmail.com/" target="_blank" rel="noopener noreferrer">Ver confirmação de aceite ↗</a>
-            <small>Aplicada como material da série Linux 7.5; não descrita como release já publicada.</small>
+          <article class="contribution-card" id="contrib-usb-audio">
+            <div class="contribution-meta"><span class="contribution-status merged">NO KERNEL MAINLINE</span><span>ALSA · USB-AUDIO</span></div>
+            <h3>Corrige resolução de volume do microfone USB (32e6:9221)</h3>
+            <p>Adiciona <code>QUIRK_FLAG_MIC_RES_384</code> em <code>sound/usb/quirks.c</code> para corrigir a contagem inválida de passos de volume (<code>0/6144/1</code> → 16 passos de 1,5 dB).</p>
+            <a href="https://git.kernel.org/torvalds/c/ea6e108b09b91c1686494ff77a6b750a574640fe" target="_blank" rel="noopener noreferrer">Ver commit upstream ↗</a>
+            <small>Assinado por Takashi Iwai e integrado no repositório oficial do Linus Torvalds.</small>
           </article>
         </div>
       </section>
