@@ -40,11 +40,11 @@ const MUNUX_I18N = {
     footerArticle: 'Artigo (DOI)',
     contribs: {
       'contrib-nouveau': [
-        'INTEGRADA AO FLUXO DRM',
+        'NO KERNEL MAINLINE',
         'Corrige criação de canal Copy Engine em GPUs pré-Kepler',
         'Seleciona o canal privilegiado apenas nas gerações Kepler e posteriores, evitando falha -EINVAL em GPUs antigas e preservando o caminho compatível.',
         'Ver commit upstream ↗',
-        'Backports enviados para revisão nas branches stable 6.6, 6.12, 6.18 e 7.3 (mainline v7.4-rc2+).',
+        'Integrado no mainline (v7.4-rc2+) e nas branches stable 6.6, 6.12, 6.18 e 7.3.',
       ],
       'contrib-usb-audio': [
         'NO KERNEL MAINLINE',
@@ -104,11 +104,11 @@ const MUNUX_I18N = {
     footerArticle: 'Paper (DOI)',
     contribs: {
       'contrib-nouveau': [
-        'MERGED INTO DRM TREE',
+        'IN LINUX MAINLINE',
         'Fix Copy Engine channel creation on pre-Kepler GPUs',
         'Selects the privileged channel only on Kepler and newer generations, avoiding -EINVAL failures on legacy GPUs while preserving the compatible path.',
         'View upstream commit ↗',
-        'Backports submitted for review on stable branches 6.6, 6.12, 6.18, and 7.3 (mainline v7.4-rc2+).',
+        'Merged into mainline (v7.4-rc2+) and stable branches 6.6, 6.12, 6.18, and 7.3.',
       ],
       'contrib-usb-audio': [
         'IN LINUX MAINLINE',
@@ -168,11 +168,11 @@ const MUNUX_I18N = {
     footerArticle: 'Artikel (DOI)',
     contribs: {
       'contrib-nouveau': [
-        'IN DRM-TREE INTEGRIERT',
+        'IM LINUX-MAINLINE',
         'Copy-Engine-Kanalerstellung auf Pre-Kepler-GPUs behoben',
         'Wählt den privilegierten Kanal nur ab Kepler-Generationen und verhindert -EINVAL-Fehler auf älteren GPUs.',
         'Upstream-Commit ansehen ↗',
-        'Backports für die Stable-Branches 6.6, 6.12, 6.18 und 7.3 eingereicht (Mainline v7.4-rc2+).',
+        'In Mainline (v7.4-rc2+) und den Stable-Branches 6.6, 6.12, 6.18 und 7.3 integriert.',
       ],
       'contrib-usb-audio': [
         'IM LINUX-MAINLINE',
@@ -232,11 +232,11 @@ const MUNUX_I18N = {
     footerArticle: 'Artículo (DOI)',
     contribs: {
       'contrib-nouveau': [
-        'INTEGRADA AL FLUJO DRM',
+        'EN LINUX MAINLINE',
         'Corrige creación de canal Copy Engine en GPUs pre-Kepler',
         'Selecciona el canal privilegiado solo en generaciones Kepler y posteriores, evitando el error -EINVAL en GPUs antiguas.',
         'Ver commit upstream ↗',
-        'Backports enviados para revisión en las ramas stable 6.6, 6.12, 6.18 y 7.3 (mainline v7.4-rc2+).',
+        'Integrado en mainline (v7.4-rc2+) y en las ramas stable 6.6, 6.12, 6.18 y 7.3.',
       ],
       'contrib-usb-audio': [
         'EN LINUX MAINLINE',
@@ -296,11 +296,11 @@ const MUNUX_I18N = {
     footerArticle: 'Article (DOI)',
     contribs: {
       'contrib-nouveau': [
-        'INTÉGRÉ AU FLUX DRM',
+        'DANS LINUX MAINLINE',
         'Corrige la création de canal Copy Engine sur les GPU pré-Kepler',
         'Sélectionne le canal privilégié uniquement à partir de Kepler, évitant l’erreur -EINVAL sur les anciens GPU.',
         'Voir le commit upstream ↗',
-        'Backports soumis pour les branches stable 6.6, 6.12, 6.18 et 7.3 (mainline v7.4-rc2+).',
+        'Intégré dans mainline (v7.4-rc2+) et les branches stable 6.6, 6.12, 6.18 et 7.3.',
       ],
       'contrib-usb-audio': [
         'DANS LINUX MAINLINE',
@@ -360,11 +360,11 @@ const MUNUX_I18N = {
     footerArticle: '論文 (DOI)',
     contribs: {
       'contrib-nouveau': [
-        'DRMツリーへ統合済み',
+        'LINUX MAINLINE マージ済み',
         'Pre-Kepler GPUにおけるCopy Engineチャネル生成バグの修正',
         '特権チャネルの選択をKepler世代以降に限定し、旧世代GPUでの-EINVALエラーを解消して互換パスを維持。',
         'アップストリームコミットを見る ↗',
-        'stableブランチ 6.6、6.12、6.18、7.3 へのバックポートを提出済み（mainline v7.4-rc2+）。',
+        'mainline (v7.4-rc2+) および stableブランチ 6.6、6.12、6.18、7.3 に統合済み。',
       ],
       'contrib-usb-audio': [
         'LINUX MAINLINE マージ済み',
