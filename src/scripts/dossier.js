@@ -512,6 +512,9 @@ function initViewController() {
       viewBoard.classList.remove('active');
       viewDossier.classList.add('active');
       document.body.classList.remove('board-mode');
+      if (window.location.hash === '#board' && window.history?.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
       setActiveNav(activeBtn || btnDossier);
       if (typeof window.pauseBoardAnimation === 'function') {
         window.pauseBoardAnimation();
@@ -552,7 +555,10 @@ function initViewController() {
   }
 
   if (btnReturn) {
-    btnReturn.addEventListener('click', () => switchView('dossier'));
+    btnReturn.addEventListener('click', () => {
+      switchView('dossier', btnDossier);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   }
 
   if (btnSfx) {
