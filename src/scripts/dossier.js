@@ -696,7 +696,10 @@ function openDispatchModal(dispatch) {
   });
 
   // Simple Markdown parsing for headers, code blocks, bold, quotes
-  const parsedContent = formatMarkdown(dispatch.content);
+  const localizedContent = window.MUNUX_DISPATCH_CONTENT?.[dispatch.id]?.[lang]
+    || (lang !== 'pt' ? window.MUNUX_DISPATCH_CONTENT?.[dispatch.id]?.en : null)
+    || dispatch.content;
+  const parsedContent = formatMarkdown(localizedContent);
   document.getElementById('dm-body').innerHTML = parsedContent;
 
   modal.showModal();
@@ -770,15 +773,22 @@ RESUMO:   Engenheira solo e fundadora com histórico comprovado em sistemas de m
           desenvolvimento de daemons bare-metal, testes de intrusão ofensivos (Top 2 CTF)
           e finalista global da NASA Space Apps 2025.
 `,
-    certs: () => CERTIFICATIONS.map((c, i) => `[${i+1}] ${c.title} (${c.issuer}, ${c.year}) -> ${c.hash}`).join('\n'),
-    blog: () => DISPATCHES.map((d, i) => `[${i+1}] ${d.title} (${d.readTime})`).join('\n'),
+    certs: () => CERTIFICATIONS.map((c, i) => {
+      const trTitle = document.querySelector(`.cert-card[data-id="${c.id}"] .cert-title`)?.textContent || c.title;
+      return `[${i+1}] ${trTitle} (${c.issuer}, ${c.year}) -> ${c.hash}`;
+    }).join('\n'),
+    blog: () => DISPATCHES.map((d, i) => {
+      const trTitle = document.querySelector(`#${d.id} .dispatch-title`)?.textContent || d.title;
+      return `[${i+1}] ${trTitle} (${d.readTime})`;
+    }).join('\n'),
     read: (arg) => {
       const idx = parseInt(arg, 10) - 1;
       if (DISPATCHES[idx]) {
         openDispatchModal(DISPATCHES[idx]);
-        return `${getCliDict()?.opening || 'Abrindo despacho'} [${idx + 1}]: ${DISPATCHES[idx].title}...`;
+        const trTitle = document.querySelector(`#${DISPATCHES[idx].id} .dispatch-title`)?.textContent || DISPATCHES[idx].title;
+        return `${getCliDict()?.opening || 'Abrindo despacho'} [${idx + 1}]: ${trTitle}...`;
       }
-      return getCliDict()?.readUsage || 'Uso: read 1, read 2 ou read 3';
+      return getCliDict()?.readUsage || 'Uso: read 1, read 2, read 3 ou read 4';
     },
     pcb: () => {
       document.getElementById('nav-btn-board')?.click();

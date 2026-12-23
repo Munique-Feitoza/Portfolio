@@ -701,15 +701,27 @@ function applyMunuxLang(lang) {
   document.querySelectorAll('.lang-option').forEach((opt) => {
     opt.classList.toggle('active', opt.dataset.lang === lang);
   });
+
+  const ui = window.MUNUX_UI_LABELS?.[lang] || window.MUNUX_UI_LABELS?.en;
+  if (ui) {
+    setText('#cert-modal .modal-body h4', ui.verifiedSkills);
+    setText('#cm-link', ui.verifyCredential);
+    setText('#cert-modal footer span', ui.cryptoValid);
+    setText('#dispatch-modal footer span', ui.authorLogs);
+    setText('#dispatch-modal footer .modal-close-btn', ui.closeRead);
+    document.querySelectorAll('#cert-modal .modal-close-btn, #dispatch-modal .modal-head .modal-close-btn').forEach((b) => {
+      b.textContent = ui.closeModal;
+    });
+  }
 }
 
 window.MUNUX_UI_LABELS = {
-  pt: { close: '▮ FECHAR', closeModal: '▮ FECHAR [ESC]', openRepo: 'ABRIR REPO →', comingSoon: 'EM BREVE' },
-  en: { close: '▮ CLOSE', closeModal: '▮ CLOSE [ESC]', openRepo: 'OPEN REPO →', comingSoon: 'COMING SOON' },
-  de: { close: '▮ SCHLIESSEN', closeModal: '▮ SCHLIESSEN [ESC]', openRepo: 'REPO ÖFFNEN →', comingSoon: 'BALD VERFÜGBAR' },
-  es: { close: '▮ CERRAR', closeModal: '▮ CERRAR [ESC]', openRepo: 'ABRIR REPO →', comingSoon: 'PRÓXIMAMENTE' },
-  fr: { close: '▮ FERMER', closeModal: '▮ FERMER [ESC]', openRepo: 'OUVRIR REPO →', comingSoon: 'BIENTÔT' },
-  ja: { close: '▮ 閉じる', closeModal: '▮ 閉じる [ESC]', openRepo: 'リポジトリを開く →', comingSoon: '準備中' },
+  pt: { close: '▮ FECHAR', closeModal: '▮ FECHAR [ESC]', openRepo: 'ABRIR REPO →', comingSoon: 'EM BREVE', verifiedSkills: 'Competências Verificadas', verifyCredential: 'VERIFICAR CREDENCIAL OFICIAL →', cryptoValid: 'CRIPTO-VERIFICAÇÃO: VÁLIDA', authorLogs: 'AUTORA: MUNIQUE FEITOZA // MUNUX KERNEL LOGS', closeRead: '▮ FECHAR LEITURA' },
+  en: { close: '▮ CLOSE', closeModal: '▮ CLOSE [ESC]', openRepo: 'OPEN REPO →', comingSoon: 'COMING SOON', verifiedSkills: 'Verified Skills', verifyCredential: 'VERIFY OFFICIAL CREDENTIAL →', cryptoValid: 'CRYPTO-VERIFICATION: VALID', authorLogs: 'AUTHOR: MUNIQUE FEITOZA // MUNUX KERNEL LOGS', closeRead: '▮ CLOSE READER' },
+  de: { close: '▮ SCHLIESSEN', closeModal: '▮ SCHLIESSEN [ESC]', openRepo: 'REPO ÖFFNEN →', comingSoon: 'BALD VERFÜGBAR', verifiedSkills: 'Verifizierte Kompetenzen', verifyCredential: 'OFFIZIELLES ZERTIFIKAT PRÜFEN →', cryptoValid: 'KRYPTO-VERIFIZIERUNG: GÜLTIG', authorLogs: 'AUTORIN: MUNIQUE FEITOZA // MUNUX KERNEL LOGS', closeRead: '▮ ARTIKEL SCHLIESSEN' },
+  es: { close: '▮ CERRAR', closeModal: '▮ CERRAR [ESC]', openRepo: 'ABRIR REPO →', comingSoon: 'PRÓXIMAMENTE', verifiedSkills: 'Competencias Verificadas', verifyCredential: 'VERIFICAR CREDENCIAL OFICIAL →', cryptoValid: 'CRIPTO-VERIFICACIÓN: VÁLIDA', authorLogs: 'AUTORA: MUNIQUE FEITOZA // MUNUX KERNEL LOGS', closeRead: '▮ CERRAR LECTURA' },
+  fr: { close: '▮ FERMER', closeModal: '▮ FERMER [ESC]', openRepo: 'OUVRIR REPO →', comingSoon: 'BIENTÔT', verifiedSkills: 'Compétences Vérifiées', verifyCredential: 'VÉRIFIER LA CERTIFICATION →', cryptoValid: 'VÉRIFICATION CRYPTO: VALIDE', authorLogs: 'AUTEURE : MUNIQUE FEITOZA // MUNUX KERNEL LOGS', closeRead: '▮ FERMER' },
+  ja: { close: '▮ 閉じる', closeModal: '▮ 閉じる [ESC]', openRepo: 'リポジトリを開く →', comingSoon: '準備中', verifiedSkills: '認定スキル', verifyCredential: '公式認定を確認 →', cryptoValid: '暗号検証：有効', authorLogs: '著者：MUNIQUE FEITOZA // MUNUX KERNEL LOGS', closeRead: '▮ 記事を閉じる' },
 };
 
 window.MUNUX_CHIPS_I18N = {
