@@ -42,11 +42,11 @@ html {
   scroll-padding-top: calc(var(--hud-h) + 16px);
   scrollbar-width: thin;
   scrollbar-color: var(--copper-dim) #020d08;
-  overflow-x: clip;
 }
 
 body {
-  overflow-x: clip;
+  overflow-x: hidden;
+  overflow-y: auto;
   color: var(--silk);
 }
 
@@ -313,6 +313,7 @@ body.board-mode .help-btn { display: none; }
 #view-dossier {
   position: relative;
   z-index: 1;
+  overflow-x: clip;
   padding: calc(var(--hud-h) + 2.5rem) clamp(1.25rem, 3vw, 3rem) 3rem;
 }
 
