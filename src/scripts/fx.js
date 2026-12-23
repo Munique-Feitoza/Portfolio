@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     en: {
       cta_board: 'Explore mainboard',
-      cta_cv: 'Download CV',
+      cta_cv: 'Download CV (EN)',
       cta_contact: 'Get in touch',
       stat_kernel: 'Linux Kernel commits',
       stat_prs: 'Open Mainframe PRs',
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     de: {
       cta_board: 'Mainboard erkunden',
-      cta_cv: 'Lebenslauf laden',
+      cta_cv: 'Lebenslauf laden (EN)',
       cta_contact: 'Kontakt aufnehmen',
       stat_kernel: 'Linux-Kernel-Commits',
       stat_prs: 'Open-Mainframe-PRs',
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     es: {
       cta_board: 'Explorar placa base',
-      cta_cv: 'Descargar CV',
+      cta_cv: 'Descargar CV (EN)',
       cta_contact: 'Hablemos',
       stat_kernel: 'commits en Linux Kernel',
       stat_prs: 'PRs en Open Mainframe',
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     ja: {
       cta_board: 'マザーボードを見る',
-      cta_cv: '履歴書をダウンロード',
+      cta_cv: '履歴書をダウンロード (EN)',
       cta_contact: 'お問い合わせ',
       stat_kernel: 'Linux Kernel コミット',
       stat_prs: 'Open Mainframe PR',

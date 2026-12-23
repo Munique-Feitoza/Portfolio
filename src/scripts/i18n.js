@@ -77,6 +77,7 @@ const MUNUX_I18N = {
     },
     certs: {
       'ibm-z-allstar': ['IBM Z Xplore – All-Star', 'Maestria Enterprise Mainframe', 'Nível máximo de reconhecimento do programa IBM Z Xplore, comprovando domínio completo em z/OS, Enterprise COBOL, JCL, USS, REXX/Python e automação com Ansible.'],
+      'ibm-hlasm': ['z/Architecture Assembler Language (Part 1 & 2)', 'Mainframe Low-Level & z/Architecture', 'Programação em High Level Assembler (HLASM) para arquitetura IBM z/Architecture, registradores de propósito geral, instruções de máquina, macros e manipulação de memória/EBCDIC.'],
       'ibm-z-advanced': ['IBM Z Xplore – Advanced', 'Mainframe & Automação Enterprise', 'Competências avançadas em Enterprise COBOL, automação de infraestrutura z/OS com Ansible, gestão de datasets corporativos e isolamento de segurança.'],
       'ibm-cobol-vscode': ['Enterprise COBOL with VSCode', 'Tooling Moderno & DX Mainframe', 'Desenvolvimento, compilação, testes e depuração de código Enterprise COBOL utilizando Zowe CLI, VS Code e esteiras Git.'],
       'hackersec-hcp': ['HCP V2 — HackerSec Certified Pentester', 'Segurança Ofensiva & Pentest', 'Certificação prática comprovando habilidades avançadas em testes de invasão de infraestrutura de redes, quebra de controles e hardening defensivo.'],
@@ -162,6 +163,7 @@ const MUNUX_I18N = {
     },
     certs: {
       'ibm-z-allstar': ['IBM Z Xplore – All-Star', 'Top-Tier Enterprise Mainframe Mastery', 'Highest achievement tier of the IBM Z Xplore program, recognizing mastery across z/OS, Enterprise COBOL, JCL, USS, REXX/Python, and Ansible automation.'],
+      'ibm-hlasm': ['z/Architecture Assembler Language (Part 1 & 2)', 'Low-Level Mainframe & z/Architecture', 'High Level Assembler (HLASM) programming for IBM z/Architecture, general-purpose registers, machine instructions, macros, and memory/EBCDIC manipulation.'],
       'ibm-z-advanced': ['IBM Z Xplore – Advanced', 'Enterprise Mainframe & Automation', 'Advanced hands-on competencies in Enterprise COBOL, z/OS infrastructure automation with Ansible, dataset management, and security isolation.'],
       'ibm-cobol-vscode': ['Enterprise COBOL with VSCode', 'Modern Mainframe Tooling & DX', 'Development, compilation, testing, and debugging of Enterprise COBOL using modern tooling (Zowe CLI, VS Code, and Git pipelines).'],
       'hackersec-hcp': ['HCP V2 — HackerSec Certified Pentester', 'Offensive Security & Infra Pentesting', 'Hands-on certification proving advanced skills in network infrastructure penetration testing, control bypass, and defensive hardening.'],
@@ -247,6 +249,7 @@ const MUNUX_I18N = {
     },
     certs: {
       'ibm-z-allstar': ['IBM Z Xplore – All-Star', 'Höchste Enterprise-Mainframe-Stufe', 'Höchste Auszeichnungsstufe im IBM Z Xplore Programm für umfassende Beherrschung von z/OS, Enterprise COBOL, JCL, USS, REXX/Python und Ansible.'],
+      'ibm-hlasm': ['z/Architecture Assembler Language (Part 1 & 2)', 'Low-Level Mainframe & z/Architecture', 'High Level Assembler (HLASM) Programmierung für IBM z/Architecture, Mehrzweckregister, Maschinenbefehle, Makros sowie Speicher- und EBCDIC-Verarbeitung.'],
       'ibm-z-advanced': ['IBM Z Xplore – Advanced', 'Enterprise Mainframe & Automatisierung', 'Fortgeschrittene Praxis in Enterprise COBOL, z/OS-Automatisierung mit Ansible, Dataset-Management und Sicherheit.'],
       'ibm-cobol-vscode': ['Enterprise COBOL with VSCode', 'Modernes Mainframe-Tooling & DX', 'Entwicklung, Kompilierung und Debugging von Enterprise COBOL mit Zowe CLI, VS Code und Git-Pipelines.'],
       'hackersec-hcp': ['HCP V2 — HackerSec Certified Pentester', 'Offensiv-Sicherheit & Pentesting', 'Praxiszertifikat für fortgeschrittene Penetrationstests von Netzwerkinfrastrukturen und defensives Hardening.'],
@@ -332,6 +335,7 @@ const MUNUX_I18N = {
     },
     certs: {
       'ibm-z-allstar': ['IBM Z Xplore – All-Star', 'Máximo Dominio Enterprise Mainframe', 'Nivel máximo del programa IBM Z Xplore, acreditando dominio completo en z/OS, Enterprise COBOL, JCL, USS, REXX/Python y Ansible.'],
+      'ibm-hlasm': ['z/Architecture Assembler Language (Part 1 & 2)', 'Mainframe Bajo Nivel y z/Architecture', 'Programación en High Level Assembler (HLASM) para IBM z/Architecture, registros de propósito general, instrucciones de máquina, macros y manipulación de memoria/EBCDIC.'],
       'ibm-z-advanced': ['IBM Z Xplore – Advanced', 'Mainframe & Automatización Enterprise', 'Competencias avanzadas en Enterprise COBOL, automatización z/OS con Ansible, gestión de datasets y seguridad.'],
       'ibm-cobol-vscode': ['Enterprise COBOL with VSCode', 'Herramientas Modernas Mainframe', 'Desarrollo, compilación y depuración de Enterprise COBOL con Zowe CLI, VS Code e integración Git.'],
       'hackersec-hcp': ['HCP V2 — HackerSec Certified Pentester', 'Seguridad Ofensiva & Pentesting', 'Certificación práctica que demuestra habilidades avanzadas en pruebas de penetración de redes y hardening defensivo.'],
@@ -417,6 +421,7 @@ const MUNUX_I18N = {
     },
     certs: {
       'ibm-z-allstar': ['IBM Z Xplore – All-Star', 'Maîtrise Mainframe Niveau Maximal', 'Plus haut niveau du programme IBM Z Xplore, validant la maîtrise de z/OS, Enterprise COBOL, JCL, USS, REXX/Python et Ansible.'],
+      'ibm-hlasm': ['z/Architecture Assembler Language (Part 1 & 2)', 'Mainframe Bas Niveau & z/Architecture', 'Programmation en High Level Assembler (HLASM) pour IBM z/Architecture, registres généraux, instructions machine, macros et manipulation mémoire/EBCDIC.'],
       'ibm-z-advanced': ['IBM Z Xplore – Advanced', 'Mainframe & Automatisation', 'Compétences avancées en Enterprise COBOL, automatisation z/OS avec Ansible, gestion des datasets et sécurité.'],
       'ibm-cobol-vscode': ['Enterprise COBOL with VSCode', 'Outillage Moderne Mainframe', 'Développement, compilation et débogage Enterprise COBOL avec Zowe CLI, VS Code et Git.'],
       'hackersec-hcp': ['HCP V2 — HackerSec Certified Pentester', 'Sécurité Offensive & Pentest', 'Certification pratique validant des compétences avancées en tests d’intrusion réseau et durcissement défensif.'],
@@ -502,6 +507,7 @@ const MUNUX_I18N = {
     },
     certs: {
       'ibm-z-allstar': ['IBM Z Xplore – All-Star', '最上位エンタープライズ・メインフレーム認定', 'IBM Z Xploreプログラムの最高位認定。z/OS、Enterprise COBOL、JCL、USS、REXX/Python、Ansible自動化における総合的な技術力を証明。'],
+      'ibm-hlasm': ['z/Architecture Assembler Language (Part 1 & 2)', '低レイヤー・メインフレーム & z/Architecture', 'IBM z/Architecture向けHigh Level Assembler（HLASM）プログラミング、汎用レジスタ、機械語命令、マクロ、メモリおよびEBCDIC制御。'],
       'ibm-z-advanced': ['IBM Z Xplore – Advanced', 'メインフレーム & 自動化技術', 'Enterprise COBOL、Ansibleによるz/OSインフラ自動化、データセット管理、セキュリティ分離の実践的スキルを認定。'],
       'ibm-cobol-vscode': ['Enterprise COBOL with VSCode', 'モダン・メインフレーム開発環境', 'Zowe CLI、VS Code、Git連携を用いたEnterprise COBOLの開発・コンパイル・デバッグ技術を習得。'],
       'hackersec-hcp': ['HCP V2 — HackerSec Certified Pentester', '攻撃的セキュリティ & ペネトレーションテスト', 'ネットワーク侵入テスト、防御回避、システム堅牢化に関する高度な実践スキルを証明する実技認定。'],
