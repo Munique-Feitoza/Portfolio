@@ -480,6 +480,11 @@ function initViewController() {
     if (mode === 'board') {
       viewDossier.classList.remove('active');
       viewBoard.classList.add('active');
+      const boardEl = document.getElementById('board');
+      if (boardEl) {
+        boardEl.classList.add('lit');
+        boardEl.setAttribute('aria-hidden', 'false');
+      }
       window.location.hash = '#board';
       document.body.classList.add('board-mode');
       setActiveNav(btnBoard);

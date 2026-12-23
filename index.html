@@ -5,13 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0a3d2a">
   <meta name="description" content="Munique Feitoza — Software & Systems Engineer | Mainframe (z/OS & COBOL) · Low-Level Systems, Linux, Rust, C, Pentest (Top 2 CTF) & NASA Space Apps Global Finalist">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23062018'/%3E%3Cg stroke='%23d4a857' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M20 6v10M32 6v10M44 6v10M20 48v10M32 48v10M44 48v10M6 20h10M6 32h10M6 44h10M48 20h10M48 32h10M48 44h10'/%3E%3C/g%3E%3Crect x='14' y='14' width='36' height='36' rx='4' fill='%230a3d2a' stroke='%23ffb000' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='monospace' font-weight='700' font-size='22' text-anchor='middle' fill='%2300ff66'%3EM%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MUNUX SYSTEM · Munique Feitoza">
+  <meta property="og:title" content="Munique Feitoza | Software &amp; Systems Engineer">
+  <meta property="og:description" content="Mainframe (z/OS &amp; COBOL), Linux Kernel, Rust &amp; C, Pentest (Top 2 CTF) e NASA Space Apps Global Finalist. Um portfólio feito como placa-mãe.">
+  <meta property="og:image" content="https://muniquefeitoza.online/assets/foto-munique.jpg">
+  <meta property="og:url" content="https://muniquefeitoza.online/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Munique Feitoza | Software &amp; Systems Engineer">
+  <meta name="twitter:description" content="Mainframe (z/OS &amp; COBOL), Linux Kernel, Rust &amp; C, Pentest (Top 2 CTF) e NASA Space Apps Global Finalist.">
+  <meta name="twitter:image" content="https://muniquefeitoza.online/assets/foto-munique.jpg">
+  <script>document.documentElement.classList.add('js-fx');</script>
   <title>MUNUX SYSTEM · Munique Feitoza | Software & Systems Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./src/styles/styles.css">
+  <link rel="stylesheet" href="./src/styles/dossier.css">
 </head>
 <body>
+
+  <!-- ─── FX layers (fundo animado) ────────────────────────────────────── -->
+  <div id="fx-layers" aria-hidden="true">
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+    <div class="aurora aurora-c"></div>
+    <canvas id="fx-bg"></canvas>
+    <div class="fx-vignette"></div>
+    <div id="cursor-glow"></div>
+  </div>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- ─── CRT Bootloader Screen ────────────────────────────────────────── -->
   <div id="boot" aria-live="polite">
@@ -64,63 +88,118 @@
 
       <!-- Section: Hero / Bio Dossier -->
       <section id="sec-bio" class="dossier-section bio-section">
-        <div class="hero-box">
-          <div class="hero-header-row">
-            <div class="hero-titles">
-              <h1>MUNIQUE FEITOZA</h1>
-              <div class="hero-role">SOFTWARE & SYSTEMS ENGINEER</div>
-              <div class="hero-subrole">Mainframe (z/OS & COBOL) · Low-Level (Rust / C / ASM) · Offensive Security & Pentest</div>
-            </div>
+        <div class="hero">
+          <div class="hero-copy">
             <div class="hero-badges-col">
               <span class="sys-tag">SN: 0xMUNIQ-BR-2026</span>
               <span class="sys-tag">STATUS: DISPONÍVEL (REMOTO / REALOCAÇÃO)</span>
               <span class="sys-tag">LOCAL: RIO DE JANEIRO, BR</span>
             </div>
-          </div>
 
-          <p class="hero-bio-lead">
+            <h1 class="hero-name" data-text="MUNIQUE FEITOZA"><span class="hn-line">MUNIQUE</span> <span class="hn-line">FEITOZA</span></h1>
+            <div class="hero-role">SOFTWARE &amp; SYSTEMS ENGINEER</div>
+            <div class="hero-subrole">Mainframe (z/OS &amp; COBOL) · Low-Level (Rust / C / ASM) · Offensive Security &amp; Pentest</div>
+
+            <div class="hero-term" aria-hidden="true">
+              <span class="ht-ps1">munique@munux:~$</span>
+              <span id="hero-typed" class="ht-typed">cat /dev/mainframe</span><span class="ht-caret"></span>
+            </div>
+
+            <p class="hero-bio-lead">
             Engenheira de software focada em <strong>computação de baixo nível, resiliência de backends e arquiteturas de Mainframe</strong>. Histórico comprovado no desenvolvimento de agentes de telemetria nativos (Rust), sistemas empresariais essenciais (Python, C, x86 Assembly) e aplicações corporativas em IBM z/OS (Enterprise COBOL, JCL, z/Architecture). Experiência em diagnóstico de gargalos de baixo nível, vazão de sockets, isolamento de processos, integridade transacional estrita e segurança defensiva.
           </p>
 
-          <!-- Arsenal Grid -->
-          <div class="arsenal-grid">
-            <div class="arsenal-pillar">
-              <div class="pillar-head">
-                <span>⚡</span> Mainframe & Enterprise
-              </div>
-              <div class="pillar-items">
-                Enterprise COBOL, IBM z/OS, JCL, ISPF, USS, Ansible for z/OS, Emulador Hercules, Princípios de HLASM.
-              </div>
+            <div class="hero-cta">
+              <button id="cta-board" class="btn btn-primary" type="button"><span data-t="cta_board">Explorar placa-mãe</span><i class="btn-arrow">→</i></button>
+              <a id="cta-cv" class="btn btn-ghost" href="./assets/curriculo-munique-feitoza.pdf" download><span data-t="cta_cv">Baixar CV</span><i class="btn-arrow">↓</i></a>
+              <a id="cta-contact" class="btn btn-ghost" href="#sec-contact"><span data-t="cta_contact">Falar comigo</span><i class="btn-arrow">✉</i></a>
             </div>
 
-            <div class="arsenal-pillar">
-              <div class="pillar-head">
-                <span>⚙️</span> Low-Level & Systems
-              </div>
-              <div class="pillar-items">
-                Rust (no_std / async), C (C99 freestanding), x86/ARM Assembly, Linux Kernel Internals, Sockets, Seccomp.
-              </div>
+            <div class="hero-social">
+              <a href="https://github.com/Munique-Feitoza" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+              <a href="https://www.linkedin.com/in/muniquefeitoza/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+              <a href="mailto:muniquefeitoz4@gmail.com" aria-label="E-mail" class="social-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.500 2v.4L12 13l8.500-5.600V7h-17zm17 2.800L12 15.400 3.500 9.800V17h17V9.800z"/></svg></a>
             </div>
+          </div>
 
-            <div class="arsenal-pillar">
-              <div class="pillar-head">
-                <span>🛡️</span> Segurança Ofensiva & CTF
+          <div class="hero-visual" id="hero-visual">
+            <div class="chip-scene" id="chip-scene">
+              <div class="orbit orbit-a" aria-hidden="true">
+                <span class="orb" style="--a:0deg"><b>COBOL</b></span>
+                <span class="orb" style="--a:90deg"><b>RUST</b></span>
+                <span class="orb" style="--a:180deg"><b>C</b></span>
+                <span class="orb" style="--a:270deg"><b>z/OS</b></span>
               </div>
-              <div class="pillar-items">
-                HCP V2 (Pentester Certificada), Top 2 CTF Nacional (100% resolvido), Engenharia Reversa, Exploração de Binários ELF/PE.
+              <div class="chip-die">
+                <span class="die-pins die-pins-t"></span><span class="die-pins die-pins-b"></span>
+                <span class="die-pins die-pins-l"></span><span class="die-pins die-pins-r"></span>
+                <div class="die-ring">
+                  <div class="die-body">
+                    <img src="./assets/foto-munique.jpg" alt="Munique Feitoza" width="720" height="1280" decoding="async">
+                    <span class="die-scan"></span>
+                    <span class="die-notch"></span>
+                    <span class="die-mark">MUNIQ-1</span>
+                  </div>
+                </div>
               </div>
-            </div>
-
-            <div class="arsenal-pillar">
-              <div class="pillar-head">
-                <span>🚀</span> Espaço & Confiabilidade
-              </div>
-              <div class="pillar-items">
-                NASA Space Apps Global Finalist (Top 40 Mundial), Telemetria Bare-Metal, SRE, Docker, PostgreSQL, Hardware Bare-Metal.
-              </div>
+              <div class="die-shadow" aria-hidden="true"></div>
             </div>
           </div>
         </div>
+
+        <!-- Stats -->
+        <div class="stats-strip" data-reveal-group>
+          <div class="stat"><div class="stat-num"><span data-count="3">3</span></div><div class="stat-label" data-t="stat_kernel">commits no Linux Kernel</div></div>
+          <div class="stat"><div class="stat-num"><span data-count="2">2</span></div><div class="stat-label" data-t="stat_prs">PRs no Open Mainframe</div></div>
+          <div class="stat"><div class="stat-num"><span class="stat-pre">#</span><span data-count="2">2</span></div><div class="stat-label" data-t="stat_ctf">CTF HackerSec</div></div>
+          <div class="stat"><div class="stat-num"><span class="stat-pre">Top </span><span data-count="40">40</span></div><div class="stat-label" data-t="stat_nasa">NASA Space Apps (global)</div></div>
+          <div class="stat"><div class="stat-num"><span data-count="1">1</span></div><div class="stat-label" data-t="stat_paper">paper no Zenodo</div></div>
+        </div>
+
+        <!-- Marquee (preenchido por fx.js) -->
+        <div class="marquee" id="marquee" aria-hidden="true">
+          <div class="marquee-row" data-dir="left"></div>
+          <div class="marquee-row" data-dir="right"></div>
+        </div>
+
+        <!-- Arsenal Grid -->
+      <div class="arsenal-grid">
+        <div class="arsenal-pillar">
+          <div class="pillar-head">
+            <span>⚡</span> Mainframe & Enterprise
+          </div>
+          <div class="pillar-items">
+            Enterprise COBOL, IBM z/OS, JCL, ISPF, USS, Ansible for z/OS, Emulador Hercules, Princípios de HLASM.
+          </div>
+        </div>
+
+        <div class="arsenal-pillar">
+          <div class="pillar-head">
+            <span>⚙️</span> Low-Level & Systems
+          </div>
+          <div class="pillar-items">
+            Rust (no_std / async), C (C99 freestanding), x86/ARM Assembly, Linux Kernel Internals, Sockets, Seccomp.
+          </div>
+        </div>
+
+        <div class="arsenal-pillar">
+          <div class="pillar-head">
+            <span>🛡️</span> Segurança Ofensiva & CTF
+          </div>
+          <div class="pillar-items">
+            HCP V2 (Pentester Certificada), Top 2 CTF Nacional (100% resolvido), Engenharia Reversa, Exploração de Binários ELF/PE.
+          </div>
+        </div>
+
+        <div class="arsenal-pillar">
+          <div class="pillar-head">
+            <span>🚀</span> Espaço & Confiabilidade
+          </div>
+          <div class="pillar-items">
+            NASA Space Apps Global Finalist (Top 40 Mundial), Telemetria Bare-Metal, SRE, Docker, PostgreSQL, Hardware Bare-Metal.
+          </div>
+        </div>
+      </div>
 
         <!-- Mini Interactive CLI Terminal -->
         <div class="terminal-cli-wrapper">
@@ -225,6 +304,21 @@
         </div>
       </section>
 
+      <!-- Section: Contact -->
+      <section id="sec-contact" class="dossier-section contact-section">
+        <h2 class="section-tag" data-t="contact_tag">// 05. HANDSHAKE</h2>
+        <div class="contact-card">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <h2 class="contact-title" data-t="contact_title">Vamos construir algo?</h2>
+          <p class="contact-sub" data-t="contact_sub">Aberta a oportunidades remotas, híbridas ou de realocação.</p>
+          <div class="contact-btns">
+            <a class="contact-btn" href="mailto:muniquefeitoz4@gmail.com"><span class="cb-ico">✉</span><span class="cb-txt"><small data-t="contact_email">E-mail</small>muniquefeitoz4@gmail.com</span></a>
+            <a class="contact-btn" href="https://www.linkedin.com/in/muniquefeitoza/" target="_blank" rel="noopener noreferrer"><span class="cb-ico">in</span><span class="cb-txt"><small>LinkedIn</small>/in/muniquefeitoza</span></a>
+            <a class="contact-btn" href="https://github.com/Munique-Feitoza" target="_blank" rel="noopener noreferrer"><span class="cb-ico">{ }</span><span class="cb-txt"><small>GitHub</small>@Munique-Feitoza</span></a>
+          </div>
+        </div>
+      </section>
+
       <!-- Dossier Footer -->
       <footer class="dossier-footer">
         <div>
@@ -290,6 +384,21 @@
         </div>
       </footer>
     </main>
+  </div>
+
+  <!-- ─── Atalhos de teclado ───────────────────────────────────────────── -->
+  <button id="help-btn" class="help-btn" type="button" aria-label="Atalhos de teclado" title="?"><kbd>?</kbd></button>
+  <div id="help-overlay" class="help-overlay" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+    <div class="help-panel">
+      <div class="help-head"><h2 id="help-title" data-t="help_title">ATALHOS DE TECLADO</h2><button class="help-close" type="button" data-t="help_close">FECHAR [ESC]</button></div>
+      <ul class="help-list">
+        <li><span><kbd>1</kbd> – <kbd>4</kbd></span><em data-t="help_sections">Ir para as seções</em></li>
+        <li><span><kbd>B</kbd></span><em data-t="help_board">Alternar placa-mãe</em></li>
+        <li><span><kbd>/</kbd></span><em data-t="help_cli">Focar no terminal</em></li>
+        <li><span><kbd>?</kbd></span><em data-t="help_help">Mostrar / ocultar esta ajuda</em></li>
+        <li><span><kbd>Esc</kbd></span><em data-t="help_esc">Fechar janelas</em></li>
+      </ul>
+    </div>
   </div>
 
   <!-- ─── MODAL: CERTIFICATION SPECIFICATION INSPECTION ────────────────── -->
@@ -369,5 +478,6 @@
   <script src="./src/scripts/main.js" defer></script>
   <script src="./src/scripts/dossier.js" defer></script>
   <script src="./src/scripts/i18n.js" defer></script>
+  <script src="./src/scripts/fx.js" defer></script>
 </body>
 </html>
