@@ -105,6 +105,20 @@ const CERTIFICATIONS = [
     link: 'https://www.credly.com/organizations/ibm/badges'
   },
   {
+    id: 'ibm-hlasm',
+    badge: 'IBM · HLASM · 2026',
+    title: 'z/Architecture Assembler Language (Part 1 & 2)',
+    issuer: 'IBM',
+    year: '2026',
+    category: 'Low-Level Mainframe & z/Architecture',
+    verified: true,
+    hash: '0xIBM-HLASM-390A1',
+    summary: 'Programação em High Level Assembler (HLASM) para arquitetura IBM z/Architecture, registradores de propósito geral, instruções de máquina, macros e manipulação de memória/EBCDIC.',
+    details: 'Certificação IBM em z/Architecture Assembler Language Part 1 e Part 2 (HLASM), validando leitura de dumps, convenções de ligação (linkage conventions), endereçamento base-deslocamento, aritmética packed-decimal e integração com rotinas COBOL/z/OS.',
+    skills: ['HLASM', 'z/Architecture', 'IBM z/OS', 'Assembly', 'EBCDIC', 'COMP-3'],
+    link: 'https://www.credly.com/organizations/ibm/badges'
+  },
+  {
     id: 'ibm-z-advanced',
     badge: 'IBM · 2026',
     title: 'IBM Z Xplore – Advanced',
@@ -749,13 +763,23 @@ RESUMO:   Engenheira solo e fundadora com histórico comprovado em sistemas de m
       return getCliDict()?.pcbSwitch || 'Chaveando barramento para CAMADA FÍSICA (PCB)...';
     },
     neofetch: () => `
-   ___  __  __ _  _ _  _ _  _    OS:        MUNUX Bare-Metal 2.0
-  |  \\/  ||  | || \\| || | || |   KERNEL:    Munux x86_64 / z/Architecture
-  | |\\/| ||  |_|| .\` || |_|| |   UPTIME:    99.999%
-  |_|  |_||____||_|\\_||____|_|   PACKAGES:  Rust, C99, COBOL, ASM, Python
-                                 MEMORY:    64GB DDR5 ECC
+   ___  __  __ _  _ _  _ _  _    OS:        MUNUX Bare-Metal 2.0 (Arch/Manjaro)
+  |  \\/  ||  | || \\| || | || |   KERNEL:    torvalds/linux (3 upstream commits)
+  | |\\/| ||  |_|| .\` || |_|| |   MAINFRAME: IBM z/OS · COBOL · HLASM · Feilong PRs
+  |_|  |_||____||_|\\_||____|_|   PACKAGES:  Rust, C99/C23, COBOL, ASM, Python
+                                 PAPER:     Zenodo DOI 10.5281/zenodo.24641037
                                  SECURITY:  HCP V2 / Top 2 CTF
                                  SPACE:     NASA Space Apps Global Finalist
+`,
+    projects: () => `
+FEATURED PROJECTS:
+  [1] AmberLSM        - Embedded LSM-tree key-value engine in Rust + COBOL/JCL/HLASM/Java
+  [2] IronBridge-390  - JSON APIs <-> COBOL/EBCDIC bridge with COMP-3 packed-decimal
+  [3] nouveau-boost   - NVKM telemetry, Falcon verifier & P-State tuner in Rust
+  [4] MUNUX OS        - Custom x86 kernel (C/ASM/Rust) + IBM z/OS & COBOL Lab
+  [5] Server-Ctrl     - Pocket NOC: Rust agent (<15MB RAM) + Kotlin Android app
+  [6] Obscura         - Linux Security Sentinel in Rust (inotify + ELF static analysis)
+  [7] Spectrum        - Native Android app (Java/Room) for ASD/ADHD AAC & self-regulation
 `,
     matrix: () => {
       sfx.playBeep(1200, 0.15, 'square');

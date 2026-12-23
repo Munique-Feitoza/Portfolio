@@ -188,7 +188,28 @@
             <h3>Corrige resolução de volume do microfone USB (32e6:9221)</h3>
             <p>Adiciona <code>QUIRK_FLAG_MIC_RES_384</code> em <code>sound/usb/quirks.c</code> para corrigir a contagem inválida de passos de volume (<code>0/6144/1</code> → 16 passos de 1,5 dB).</p>
             <a href="https://git.kernel.org/torvalds/c/ea6e108b09b91c1686494ff77a6b750a574640fe" target="_blank" rel="noopener noreferrer">Ver commit upstream ↗</a>
-            <small>Assinado por Takashi Iwai e integrado no repositório oficial do Linus Torvalds.</small>
+            <small>Assinado por Takashi Iwai e integrado no repositório oficial do Linus Torvalds (-stable 7.3).</small>
+          </article>
+          <article class="contribution-card" id="contrib-acpi">
+            <div class="contribution-meta"><span class="contribution-status merged">NO KERNEL MAINLINE</span><span>ACPI · PROCESSOR IDLE</span></div>
+            <h3>Adiciona DMI quirk para placa-mãe HA0QING A520</h3>
+            <p>Corrige comportamento de estados ociosos (C-states) via tabela DMI em <code>drivers/acpi/processor_idle.c</code>, evitando instabilidade em hardware bare-metal.</p>
+            <a href="https://github.com/torvalds/linux/commit/e9f6df5fa9f93f83e2e2ce6c571658766c1a720a" target="_blank" rel="noopener noreferrer">Ver commit upstream ↗</a>
+            <small>Integrado na árvore principal do Linux Kernel (torvalds/linux).</small>
+          </article>
+          <article class="contribution-card" id="contrib-feilong-1012">
+            <div class="contribution-meta"><span class="contribution-status merged">MERGED PR</span><span>OPEN MAINFRAME · FEILONG</span></div>
+            <h3>PR #1012 — Fix zthin C build with GCC 14+ and C23</h3>
+            <p>Atualiza compatibilidade do código C da camada <code>zthin</code> no Open Mainframe Project Feilong (z/VM) para compilação estrita com GCC 14+ e padrão C23.</p>
+            <a href="https://github.com/openmainframeproject/feilong/pull/1012" target="_blank" rel="noopener noreferrer">Ver PR #1012 ↗</a>
+            <small>Open Mainframe Project (Linux Foundation) · openmainframeproject/feilong.</small>
+          </article>
+          <article class="contribution-card" id="contrib-feilong-1006">
+            <div class="contribution-meta"><span class="contribution-status merged">MERGED PR</span><span>OPEN MAINFRAME · FEILONG</span></div>
+            <h3>PR #1006 — Roll back guest on create_vm disk/db failure</h3>
+            <p>Implementa rollback transacional de guests z/VM quando ocorre falha de disco ou banco de dados durante <code>create_vm</code>, evitando recursos órfãos.</p>
+            <a href="https://github.com/openmainframeproject/feilong/pull/1006" target="_blank" rel="noopener noreferrer">Ver PR #1006 ↗</a>
+            <small>Open Mainframe Project (Linux Foundation) · openmainframeproject/feilong.</small>
           </article>
         </div>
       </section>
@@ -212,8 +233,10 @@
         <div class="dossier-footer-links">
           <a href="https://doi.org/10.5281/zenodo.24641037" target="_blank" rel="noopener noreferrer" class="dossier-footer-link">Artigo (DOI)</a>
           <a href="https://lattes.cnpq.br/3682328283763894" target="_blank" rel="noopener noreferrer" class="dossier-footer-link">Lattes</a>
+          <a href="https://munique-feitoza.github.io/evento/" target="_blank" rel="noopener noreferrer" class="dossier-footer-link">Event App</a>
           <a href="https://github.com/Munique-Feitoza" target="_blank" rel="noopener noreferrer" class="dossier-footer-link">GitHub</a>
           <a href="https://www.linkedin.com/in/muniquefeitoza/" target="_blank" rel="noopener noreferrer" class="dossier-footer-link">LinkedIn</a>
+          <a href="https://www.instagram.com/_nitroglicerina_/" target="_blank" rel="noopener noreferrer" class="dossier-footer-link">Instagram</a>
           <a href="mailto:muniquefeitoz4@gmail.com" class="dossier-footer-link">Email</a>
           <a href="./assets/curriculo-munique-feitoza.pdf" download class="dossier-footer-link">[CV PT]</a>
           <a href="./assets/curriculo-munique-feitoza-en.pdf" download class="dossier-footer-link">[CV EN]</a>
