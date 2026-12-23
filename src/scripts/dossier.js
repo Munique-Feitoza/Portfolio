@@ -14,13 +14,18 @@ class SoundEngine {
     this.enabled = localStorage.getItem('munux_sfx') === 'true';
   }
 
-  init() {
-    if (!this.ctx && typeof AudioContext !== 'undefined') {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  ensureContext(onReady) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!this.ctx) {
       this.ctx = new AudioCtx();
     }
-    if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume();
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().then(() => {
+        if (onReady) onReady(this.ctx);
+      }).catch(() => {});
+    } else if (onReady) {
+      onReady(this.ctx);
     }
   }
 
@@ -28,64 +33,76 @@ class SoundEngine {
     this.enabled = !this.enabled;
     localStorage.setItem('munux_sfx', this.enabled ? 'true' : 'false');
     if (this.enabled) {
-      this.init();
-      this.playBeep(880, 0.05, 'square');
+      this.playBeep(880, 0.09, 'square');
     }
     return this.enabled;
   }
 
   playClick() {
     if (!this.enabled) return;
-    this.init();
-    if (!this.ctx) return;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(120, this.ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(30, this.ctx.currentTime + 0.03);
-    gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.03);
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
-    osc.start();
-    osc.stop(this.ctx.currentTime + 0.035);
+    this.ensureContext((ctx) => {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(180, now);
+      osc.frequency.exponentialRampToValueAtTime(45, now + 0.05);
+      gain.gain.setValueAtTime(0.24, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    });
   }
 
   playRelay() {
     if (!this.enabled) return;
-    this.init();
-    if (!this.ctx) return;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(600, this.ctx.currentTime);
-    osc.frequency.setValueAtTime(320, this.ctx.currentTime + 0.02);
-    gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.06);
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
-    osc.start();
-    osc.stop(this.ctx.currentTime + 0.07);
+    this.ensureContext((ctx) => {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.setValueAtTime(340, now + 0.03);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.09);
+    });
   }
 
-  playBeep(freq = 440, duration = 0.08, type = 'sine') {
+  playBeep(freq = 440, duration = 0.09, type = 'sine') {
     if (!this.enabled) return;
-    this.init();
-    if (!this.ctx) return;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-    gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
-    osc.start();
-    osc.stop(this.ctx.currentTime + duration + 0.01);
+    this.ensureContext((ctx) => {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.01);
+    });
   }
 }
 
 const sfx = new SoundEngine();
+window.munuxSfx = sfx;
+
+// Play subtle click on interactive buttons/links/chips when SFX is enabled
+document.addEventListener('pointerdown', (e) => {
+  if (!sfx.enabled) return;
+  const target = e.target.closest('button, a.btn, a.contact-btn, a.social-ico, .chip');
+  if (target && target.id !== 'nav-btn-sfx') {
+    sfx.playClick();
+  }
+}, { passive: true });
 
 /* ─── 2. Data: Certifications & Honors ─────────────────────────────────── */
 
